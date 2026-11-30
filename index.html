@@ -36,8 +36,24 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 <p class="filtered-note" id="statsCount"></p><div class="scroll"><table><thead><tr><th>醫師姓名</th><th>會議種類</th><th class="number">場次</th><th class="number">平均分配合計</th></tr></thead><tbody id="statsBody"></tbody></table></div><p class="summary">平均分配合計不包含科事務會議、RRC 會議及停會。</p></section>
 </div>
 </main>
-<script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getFirestore,collection,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const firebaseConfig = {
+    apiKey: "AIzaSyDcLB3Xb4n4-n7kB0ONFLNDBIme04w3Ie8",
+    authDomain: "tucheng-morning-meeting.firebaseapp.com",
+    projectId: "tucheng-morning-meeting",
+    storageBucket: "tucheng-morning-meeting.firebasestorage.app",
+    messagingSenderId: "287862934096",
+    appId: "1:287862934096:web:e2a99e4f8b5f6a4affdf55"
+  };
+
 'use strict';
+const db=getFirestore(initializeApp(firebaseConfig));
+let live=new Map();
+function content(e){const x=live.get(e.meeting_id);return x?.active&&x.doctorId===e.doctor_id?x:e;}
+function linkLabel(u){const h=u.hostname.toLowerCase();return h==='youtu.be'||h==='youtube.com'||h.endsWith('.youtube.com')?'YouTube 影片':h==='pubmed.ncbi.nlm.nih.gov'?'PubMed 文獻':h==='doi.org'?'DOI 文獻':h;}
+
 const DEFAULT_ORDER=['科事務會議','RRC會議','VS research meeting','影像討論','綜合大會','Case & Clinical pearls','Video','TransPRK教學','專題演講','停會'];
 const FEATURED_TYPES=new Set(['VS research meeting','影像討論','綜合大會','Case & Clinical pearls']);
 const OLD_CASE_TYPES=new Set(['病例討論','臨床病例討論','臨床教學','文獻討論','核心課程','病例/期刊論文討論']);
@@ -56,8 +72,8 @@ function doctorChip(e){if(!isActive(e))return '—';const c=safeColor(schedule.d
 const cancelled=e=>normalize(e.type)==='停會';
 function meetingTime(e){return cancelled(e)?'—':({am:'07:30–08:00',pm:'13:00–13:30'}[e.period]||'未定')}
 function weekday(e){return '日一二三四五六'[new Date(e.date+'T00:00:00Z').getUTCDay()]||'—'}
-function topic(e){return cancelled(e)?'—':(typeof e.topic==='string'&&e.topic.trim()?e.topic.trim():'未定')}
-function notesHTML(e){if(cancelled(e))return '—';const raw=typeof e.notes==='string'?e.notes.trim():'';const links=Array.isArray(e.links)?e.links:[];const parts=[];if(raw)parts.push(escapeHTML(raw));for(const item of links){const url=typeof item==='string'?item:item?.url;try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))continue;parts.push(`<a href="${escapeHTML(u.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(typeof item==='object'&&item.label?item.label:u.href)}</a>`)}catch{}}return parts.join('\n')||'—'}
+function topic(e){e=content(e);return cancelled(e)?'—':(typeof e.topic==='string'&&e.topic.trim()?e.topic.trim():'未定')}
+function notesHTML(e){if(cancelled(e))return '—';e=content(e);const raw=typeof e.notes==='string'?e.notes.trim():'';const links=Array.isArray(e.links)?e.links:[];const parts=[];if(raw)parts.push(escapeHTML(raw));for(const item of links){const url=typeof item==='string'?item:item?.url;try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))continue;parts.push(`<a href="${escapeHTML(u.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(typeof item==='object'&&item.label?item.label:linkLabel(u))}</a>`)}catch{}}return parts.join('\n')||'—'}
 function attendeesHTML(e){if(cancelled(e))return '—';if(meetingTime(e)==='未定'||!Array.isArray(e.expected_attendees))return '未定';const names=e.expected_attendees.filter(n=>typeof n==='string'&&n.trim());return names.map(n=>{const id=Object.keys(schedule.doctors).find(k=>schedule.doctors[k]===n);return `<span class="name-chip" style="background:${safeColor(schedule.doctor_colors?.[id],'#334155')}">${escapeHTML(n)}</span>`}).join('')+` <span class="summary">${names.length} 人</span>`}
 function renderMeetings(){if(!schedule)return;const t=$('meetingType').value,m=$('meetingMonth').value,notes=$('showNotes').checked,att=$('showAttendees').checked;const rows=schedule.meetings.filter(e=>(t==='全部'||normalize(e.type)===t)&&(m==='全部'||e.date.startsWith(m))).sort((a,b)=>a.date.localeCompare(b.date));$('meetingListHead').innerHTML='<th>日期</th><th>星期</th><th class="time-col">時間</th><th>會議種類</th><th class="topic-col">晨會主題</th><th>負責醫師</th>'+(notes?'<th class="notes-col">備註</th>':'')+(att?'<th class="attendee-col">預期可參加人員</th>':'');$('meetingCount').textContent=`共 ${rows.filter(isActive).length} 場`; $('meetingListBody').innerHTML=rows.map(e=>`<tr><td>${escapeHTML(e.date)}</td><td>${weekday(e)}</td><td class="time-col">${meetingTime(e)}</td><td>${escapeHTML(normalize(e.type))}</td><td class="topic-col">${escapeHTML(topic(e))}</td><td>${doctorChip(e)}</td>${notes?`<td class="notes-col">${notesHTML(e)}</td>`:''}${att?`<td class="attendee-col">${attendeesHTML(e)}</td>`:''}</tr>`).join('')||`<tr><td colspan="${6+Number(notes)+Number(att)}" class="empty-row">此篩選條件沒有會議</td></tr>`}
 function renderDoctorStats(){if(!schedule)return;
@@ -129,7 +145,7 @@ function render(){
  }).join('');
  $('status').textContent=`${month} · 共 ${rows.filter(isActive).length} 場會議`;
 }
-fetch('./schedule.json?v=5_99_9',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(`HTTP ${r.status}：找不到 schedule.json`);return r.json()}).then(data=>{
+fetch('./schedule.json?v=5_100_0',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(`HTTP ${r.status}：找不到 schedule.json`);return r.json()}).then(data=>{
  if(!Array.isArray(data.meetings))throw Error('schedule.json 缺少 meetings 陣列');
  schedule=data;
   schedule.meetings=schedule.meetings.filter(e=>e&&typeof e==='object'&&typeof e.date==='string'&&typeof e.type==='string');
@@ -147,6 +163,7 @@ fetch('./schedule.json?v=5_99_9',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
  $('meetingType').addEventListener('change',renderMeetings);$('meetingMonth').addEventListener('change',renderMeetings);$('statsDoctor').addEventListener('change',renderDoctorStats);$('statsMonth').addEventListener('change',renderDoctorStats);
  for(const id of ['showNotes','showAttendees']){$(id).checked=false;$(id).addEventListener('change',renderMeetings)}
  render();renderMeetings();renderDoctorStats();
+ onSnapshot(collection(db,'meetings'),ds=>{live=new Map(ds.docs.map(d=>[d.id,d.data()]));renderMeetings();},err=>{console.error(err);const n=document.createElement('p');n.textContent='晨會內容暫時無法同步，仍顯示原始排程。';$('status').after(n);});
 }).catch(e=>{console.error('晨會網站錯誤',e);$('status').innerHTML=`<div class="error">無法讀取排程：${escapeHTML(e.message)}<pre style="white-space:pre-wrap;font-size:12px">${escapeHTML(e.stack||'')}</pre></div>`;});
 </script>
 </body></html>
