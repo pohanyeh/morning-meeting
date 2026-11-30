@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>晨會登入測試</title><style>body{background:#101827;color:#e2e8f0;font:16px system-ui,sans-serif;margin:0;padding:24px}main{max-width:520px;margin:8vh auto;background:#1d293b;padding:28px;border-radius:16px}h1{font-size:24px}button{padding:12px;border:0;border-radius:8px;font:inherit;cursor:pointer;width:100%;margin:8px 0}button:disabled{opacity:.5}dd{margin:8px 0 20px;overflow-wrap:anywhere}small{color:#a5b4ca}#error{color:#fca5a5;overflow-wrap:anywhere}</style><main><h1>土城長庚眼科晨會</h1><p>Google 登入測試</p><button id="login" disabled>使用 Google 帳號登入</button><button id="logout" hidden>登出</button><dl><dt>登入狀態</dt><dd id="status">載入 Firebase 中…</dd><dt>Email</dt><dd id="email">—</dd><dt>Firebase UID</dt><dd id="uid">—</dd></dl><button id="test" disabled>測試管理員權限（唯讀）</button><pre id="result" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><p id="error" role="alert"></p><small>此頁只讀取 Firestore，不新增、修改或刪除資料。</small></main><script type="module">
+const el=id=>document.getElementById(id);
+try {
+const {initializeApp}=await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js");
+const {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}=await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js");
+const app=initializeApp({
+    apiKey: "AIzaSyDcLB3Xb4n4-n7kB0ONFLNDBIme04w3Ie8",
+    authDomain: "tucheng-morning-meeting.firebaseapp.com",
+    projectId: "tucheng-morning-meeting",
+    storageBucket: "tucheng-morning-meeting.firebasestorage.app",
+    messagingSenderId: "287862934096",
+    appId: "1:287862934096:web:e2a99e4f8b5f6a4affdf55"
+  });
+const auth=getAuth(app);
+const {getFirestore,doc,getDocFromServer,collection,query,limit,getDocsFromServer}=await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+const db=getFirestore(app);
+onAuthStateChanged(auth,user=>{el('status').textContent=user?'已登入':'尚未登入';el('email').textContent=user?.email||'—';el('uid').textContent=user?.uid||'—';el('login').hidden=!!user;el('login').disabled=false;el('logout').hidden=!user;el('test').disabled=!user;el('result').textContent='';});
+el('login').onclick=async()=>{el('error').textContent='';el('login').disabled=true;try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){el('error').textContent=e.code||e.message;}finally{el('login').disabled=false;}};
+el('test').onclick=async()=>{
+ const user=auth.currentUser;if(!user)return;
+ const out=el('result');out.textContent='測試中…';el('test').disabled=true;
+ const lines=[];
+ try{const snap=await getDocFromServer(doc(db,'users',user.uid));
+ if(!snap.exists())lines.push('1. 找不到與登入 UID 相符的 users 文件');
+ else{const d=snap.data();lines.push('1. 帳號文件存在：是','role: '+JSON.stringify(d.role),'enabled: '+JSON.stringify(d.enabled),'enabled 類型: '+typeof d.enabled);}
+ }catch(e){lines.push('1. 讀取自己的文件失敗：'+(e.code||e.message));}
+ try{await getDocsFromServer(query(collection(db,'users'),limit(1)));lines.push('2. 管理員專屬 list 權限：Allowed');}
+ catch(e){lines.push('2. 管理員專屬 list 權限：'+(e.code||e.message));}
+ if(auth.currentUser?.uid===user.uid){out.textContent=lines.join('\n');el('test').disabled=false;}
+};
+el('logout').onclick=async()=>{try{await signOut(auth);}catch(e){el('error').textContent=e.code||e.message;}};
+}catch(e){el('status').textContent='初始化失敗';el('error').textContent=e.message;}
+</script></html>
