@@ -11,6 +11,7 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{background:#273449;border:1px solid #4b607a;color:#e5e7eb;padding:10px 17px;border-radius:9px;font-weight:650;cursor:pointer}.tab[aria-selected="true"]{background:#2563eb;border-color:#60a5fa;color:#fff}.tab:focus-visible{outline:3px solid #93c5fd}.panel[hidden]{display:none!important}.filterbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.filterbar label{display:flex;align-items:center;gap:8px}.filtered-note{color:var(--muted);font-size:13px;margin:10px 0}.empty-row{text-align:center;color:var(--muted)}
 .stats-subtotal td{background:#273449;border-top:1px solid #64748b}.stats-grandtotal td{background:#334155;border-top:2px solid #94a3b8}
+.meeting-time{font-size:12px;font-weight:650;margin-bottom:4px}.meeting-list{min-width:850px}.topic-col{min-width:220px;width:30%}.time-col{white-space:nowrap}.attendee-col{min-width:180px}.notes-col{min-width:160px;white-space:pre-wrap;overflow-wrap:anywhere}.attendee-col .name-chip{margin:2px;font-size:12px}.filterbar input{accent-color:#60a5fa}.notes-col a{color:var(--accent)}
 </style>
 </head>
 <body><main>
@@ -20,7 +21,7 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 <button class="tab" id="tab-meetings" role="tab" aria-controls="panel-meetings" aria-selected="false" tabindex="-1" data-tab="meetings">會議清單</button>
 <button class="tab" id="tab-doctors" role="tab" aria-controls="panel-doctors" aria-selected="false" tabindex="-1" data-tab="doctors">醫師統計</button>
 </nav>
-<div id="status" class="sub" role="status">正在載入排程…（v5.9.9）</div>
+<div id="status" class="sub" role="status">正在載入排程…（v5.99.9）</div>
 <div class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar">
 <div class="filterbar"><label for="month">月份 <select id="month" aria-label="行事曆月份"></select></label></div>
 <section aria-label="每週行事曆"><h2>每週晨會行事曆</h2><div class="scroll"><table class="calendar"><thead><tr><th>週次</th><th>星期一</th><th>星期二</th><th>星期三</th><th>星期四</th><th>星期五</th></tr></thead><tbody id="calendarBody"></tbody></table></div><div class="legend">會議與醫師顏色沿用 Python 排程設定。</div></section>
@@ -28,7 +29,7 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 </div>
 <div class="panel" id="panel-meetings" role="tabpanel" aria-labelledby="tab-meetings" hidden>
 <section><h2>會議清單</h2><div class="filterbar"><label for="meetingType">會議種類 <select id="meetingType"></select></label><label for="meetingMonth">月份 <select id="meetingMonth"></select></label></div>
-<p class="filtered-note" id="meetingCount"></p><div class="scroll"><table><thead><tr><th>日期</th><th>會議種類</th><th>負責醫師</th></tr></thead><tbody id="meetingListBody"></tbody></table></div></section>
+<div class="filterbar"><label><input type="checkbox" id="showNotes">顯示備註</label><label><input type="checkbox" id="showAttendees">顯示預期可參加人員</label></div><p class="filtered-note" id="meetingCount"></p><div class="scroll"><table class="meeting-list"><thead><tr id="meetingListHead"></tr></thead><tbody id="meetingListBody"></tbody></table></div></section>
 </div>
 <div class="panel" id="panel-doctors" role="tabpanel" aria-labelledby="tab-doctors" hidden>
 <section><h2>醫師統計</h2><div class="filterbar"><label for="statsDoctor">醫師 <select id="statsDoctor"></select></label><label for="statsMonth">統計期間 <select id="statsMonth"></select></label></div>
@@ -52,8 +53,14 @@ const meetingTypes=()=>[...new Set([...DEFAULT_ORDER,...(schedule.meeting_order|
 function typeSort(a,b){const ai=DEFAULT_ORDER.indexOf(a),bi=DEFAULT_ORDER.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b,'zh-Hant')}
 function nameOf(e){return schedule.doctors?.[e.doctor_id]||e.doctor_name||e.doctor_id||''}
 function doctorChip(e){if(!isActive(e))return '—';const c=safeColor(schedule.doctor_colors?.[e.doctor_id],'#334155');return `<span class="name-chip" style="background:${c}">${escapeHTML(nameOf(e))}</span>`}
-function renderMeetings(){const t=$('meetingType').value,m=$('meetingMonth').value;const rows=schedule.meetings.filter(e=>(t==='全部'||normalize(e.type)===t)&&(m==='全部'||e.date.startsWith(m))).sort((a,b)=>a.date.localeCompare(b.date));$('meetingCount').textContent=`共 ${rows.filter(isActive).length} 場`; $('meetingListBody').innerHTML=rows.map(e=>`<tr><td>${escapeHTML(e.date)}</td><td>${escapeHTML(normalize(e.type))}</td><td>${doctorChip(e)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty-row">此篩選條件沒有會議</td></tr>'}
-function renderDoctorStats(){
+const cancelled=e=>normalize(e.type)==='停會';
+function meetingTime(e){return cancelled(e)?'—':({am:'07:30–08:00',pm:'13:00–13:30'}[e.period]||'未定')}
+function weekday(e){return '日一二三四五六'[new Date(e.date+'T00:00:00Z').getUTCDay()]||'—'}
+function topic(e){return cancelled(e)?'—':(typeof e.topic==='string'&&e.topic.trim()?e.topic.trim():'未定')}
+function notesHTML(e){if(cancelled(e))return '—';const raw=typeof e.notes==='string'?e.notes.trim():'';const links=Array.isArray(e.links)?e.links:[];const parts=[];if(raw)parts.push(escapeHTML(raw));for(const item of links){const url=typeof item==='string'?item:item?.url;try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))continue;parts.push(`<a href="${escapeHTML(u.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(typeof item==='object'&&item.label?item.label:u.href)}</a>`)}catch{}}return parts.join('\n')||'—'}
+function attendeesHTML(e){if(cancelled(e))return '—';if(meetingTime(e)==='未定'||!Array.isArray(e.expected_attendees))return '未定';const names=e.expected_attendees.filter(n=>typeof n==='string'&&n.trim());return names.map(n=>{const id=Object.keys(schedule.doctors).find(k=>schedule.doctors[k]===n);return `<span class="name-chip" style="background:${safeColor(schedule.doctor_colors?.[id],'#334155')}">${escapeHTML(n)}</span>`}).join('')+` <span class="summary">${names.length} 人</span>`}
+function renderMeetings(){if(!schedule)return;const t=$('meetingType').value,m=$('meetingMonth').value,notes=$('showNotes').checked,att=$('showAttendees').checked;const rows=schedule.meetings.filter(e=>(t==='全部'||normalize(e.type)===t)&&(m==='全部'||e.date.startsWith(m))).sort((a,b)=>a.date.localeCompare(b.date));$('meetingListHead').innerHTML='<th>日期</th><th>星期</th><th class="time-col">時間</th><th>會議種類</th><th class="topic-col">晨會主題</th><th>負責醫師</th>'+(notes?'<th class="notes-col">備註</th>':'')+(att?'<th class="attendee-col">預期可參加人員</th>':'');$('meetingCount').textContent=`共 ${rows.filter(isActive).length} 場`; $('meetingListBody').innerHTML=rows.map(e=>`<tr><td>${escapeHTML(e.date)}</td><td>${weekday(e)}</td><td class="time-col">${meetingTime(e)}</td><td>${escapeHTML(normalize(e.type))}</td><td class="topic-col">${escapeHTML(topic(e))}</td><td>${doctorChip(e)}</td>${notes?`<td class="notes-col">${notesHTML(e)}</td>`:''}${att?`<td class="attendee-col">${attendeesHTML(e)}</td>`:''}</tr>`).join('')||`<tr><td colspan="${6+Number(notes)+Number(att)}" class="empty-row">此篩選條件沒有會議</td></tr>`}
+function renderDoctorStats(){if(!schedule)return;
  const selected=$('statsDoctor').value,month=$('statsMonth').value;
  const rows=schedule.meetings.filter(e=>isActive(e)&&(selected==='全部'||e.doctor_id===selected)&&(month==='全部'||e.date.startsWith(month)));
  const doctorIds=selected==='全部'?[...new Set([...Object.keys(schedule.doctors||{}),...rows.filter(isActive).map(e=>e.doctor_id)])].sort():[selected];
@@ -96,7 +103,7 @@ function render(){
      const bg=safeColor(schedule.meeting_colors?.[t]||schedule.meeting_colors?.[e.type],'#dbeafe');
      const doctorBg=safeColor(schedule.doctor_colors?.[e.doctor_id],'#334155');
      const doctorLabel=t==='停會'?'':`<span class="doctor" style="background:${doctorBg}">${escapeHTML(name)}</span>`;
-     return `<td><div class="date">${pad(m)}-${pad(day)}</div><div class="meeting" style="background:${bg}"><div class="meeting-title">${escapeHTML(t)}</div>${doctorLabel}</div></td>`;
+     return `<td><div class="date">${pad(m)}-${pad(day)}</div><div class="meeting" style="background:${bg}">${cancelled(e)?'':`<div class="meeting-time">${meetingTime(e)}</div>`}<div class="meeting-title">${escapeHTML(t)}</div>${doctorLabel}</div></td>`;
    }).join('');
    calendar+=`<tr><td class="week">第 ${++week} 週</td>${cells}</tr>`;
  }
@@ -122,7 +129,7 @@ function render(){
  }).join('');
  $('status').textContent=`${month} · 共 ${rows.filter(isActive).length} 場會議`;
 }
-fetch('./schedule.json?v=5_9_10',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(`HTTP ${r.status}：找不到 schedule.json`);return r.json()}).then(data=>{
+fetch('./schedule.json?v=5_99_9',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(`HTTP ${r.status}：找不到 schedule.json`);return r.json()}).then(data=>{
  if(!Array.isArray(data.meetings))throw Error('schedule.json 缺少 meetings 陣列');
  schedule=data;
   schedule.meetings=schedule.meetings.filter(e=>e&&typeof e==='object'&&typeof e.date==='string'&&typeof e.type==='string');
@@ -138,6 +145,7 @@ fetch('./schedule.json?v=5_9_10',{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
  const ids=[...new Set([...Object.keys(schedule.doctors||{}),...schedule.meetings.filter(isActive).map(e=>e.doctor_id)])].sort();
  $('statsDoctor').innerHTML='<option value="全部">全部醫師</option>'+ids.map(d=>`<option value="${escapeHTML(d)}">${escapeHTML(schedule.doctors?.[d]||schedule.meetings.find(e=>isActive(e)&&e.doctor_id===d)?.doctor_name||d)}</option>`).join('');
  $('meetingType').addEventListener('change',renderMeetings);$('meetingMonth').addEventListener('change',renderMeetings);$('statsDoctor').addEventListener('change',renderDoctorStats);$('statsMonth').addEventListener('change',renderDoctorStats);
+ for(const id of ['showNotes','showAttendees']){$(id).checked=false;$(id).addEventListener('change',renderMeetings)}
  render();renderMeetings();renderDoctorStats();
 }).catch(e=>{console.error('晨會網站錯誤',e);$('status').innerHTML=`<div class="error">無法讀取排程：${escapeHTML(e.message)}<pre style="white-space:pre-wrap;font-size:12px">${escapeHTML(e.stack||'')}</pre></div>`;});
 </script>
