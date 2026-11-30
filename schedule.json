@@ -55,104 +55,6 @@
     "G": true,
     "H": false
   },
-  "preferences": {
-    "A": {
-      "單W1": false,
-      "雙W1": false,
-      "單W2": true,
-      "雙W2": true,
-      "單W3": true,
-      "雙W3": true,
-      "單W4": true,
-      "雙W4": true,
-      "單W5": false,
-      "雙W5": false
-    },
-    "B": {
-      "單W1": false,
-      "雙W1": false,
-      "單W2": true,
-      "雙W2": true,
-      "單W3": false,
-      "雙W3": false,
-      "單W4": false,
-      "雙W4": false,
-      "單W5": true,
-      "雙W5": true
-    },
-    "C": {
-      "單W1": false,
-      "雙W1": false,
-      "單W2": false,
-      "雙W2": false,
-      "單W3": false,
-      "雙W3": false,
-      "單W4": true,
-      "雙W4": true,
-      "單W5": true,
-      "雙W5": true
-    },
-    "D": {
-      "單W1": false,
-      "雙W1": false,
-      "單W2": false,
-      "雙W2": false,
-      "單W3": false,
-      "雙W3": false,
-      "單W4": true,
-      "雙W4": true,
-      "單W5": true,
-      "雙W5": true
-    },
-    "E": {
-      "單W1": false,
-      "雙W1": false,
-      "單W2": true,
-      "雙W2": true,
-      "單W3": true,
-      "雙W3": true,
-      "單W4": false,
-      "雙W4": false,
-      "單W5": true,
-      "雙W5": true
-    },
-    "F": {
-      "單W1": true,
-      "雙W1": true,
-      "單W2": true,
-      "雙W2": true,
-      "單W3": true,
-      "雙W3": true,
-      "單W4": true,
-      "雙W4": true,
-      "單W5": false,
-      "雙W5": false
-    },
-    "G": {
-      "單W1": false,
-      "雙W1": false,
-      "單W2": true,
-      "雙W2": true,
-      "單W3": false,
-      "雙W3": false,
-      "單W4": false,
-      "雙W4": false,
-      "單W5": true,
-      "雙W5": true
-    },
-    "H": {
-      "單W1": true,
-      "雙W1": true,
-      "單W2": true,
-      "雙W2": true,
-      "單W3": true,
-      "雙W3": true,
-      "單W4": true,
-      "雙W4": true,
-      "單W5": true,
-      "雙W5": true
-    }
-  },
   "locked_empty_dates": [
     "2026-12-01",
     "2026-12-02",
@@ -167,6 +69,10 @@
   ],
   "meetings": [
     {
+      "meeting_id": "f0931b1813954a539efafe982698345e",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-08",
       "type": "Video",
       "doctor_id": "F",
@@ -174,6 +80,12 @@
       "locked": true
     },
     {
+      "meeting_id": "a359268a36a44bb68c417f02c2f788da",
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "葉柏漢"
+      ],
       "date": "2026-12-10",
       "type": "Video",
       "doctor_id": "C",
@@ -181,6 +93,10 @@
       "locked": true
     },
     {
+      "meeting_id": "8dcdb4b95aba431497c89bcb795a91f2",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-15",
       "type": "Video",
       "doctor_id": "B",
@@ -188,6 +104,10 @@
       "locked": true
     },
     {
+      "meeting_id": "17e5091e1e2249a4b3b9bf84902537b2",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-16",
       "type": "科事務會議",
       "doctor_id": "A",
@@ -195,6 +115,10 @@
       "locked": true
     },
     {
+      "meeting_id": "f3ba09e124d544e49454acf52528c399",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-17",
       "type": "VS research meeting",
       "doctor_id": "D",
@@ -202,6 +126,10 @@
       "locked": true
     },
     {
+      "meeting_id": "774ad6240d8f455b8e672310ced00856",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-18",
       "type": "Video",
       "doctor_id": "D",
@@ -209,6 +137,10 @@
       "locked": true
     },
     {
+      "meeting_id": "ecc4d379a178458f840277ae46ddcfb7",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-22",
       "type": "Case & Clinical pearls",
       "doctor_id": "E",
@@ -216,6 +148,10 @@
       "locked": true
     },
     {
+      "meeting_id": "27eb01560c1a4d5c8f061e8449a347e7",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-23",
       "type": "RRC會議",
       "doctor_id": "B",
@@ -223,6 +159,12 @@
       "locked": true
     },
     {
+      "meeting_id": "abd12aed3ac44c46a1815a08a770af84",
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "葉柏漢"
+      ],
       "date": "2026-12-24",
       "type": "VS research meeting",
       "doctor_id": "C",
@@ -230,6 +172,10 @@
       "locked": true
     },
     {
+      "meeting_id": "3025343b6dd640aa98a17417ea9d71ed",
+      "period": null,
+      "time": "",
+      "expected_attendees": null,
       "date": "2026-12-25",
       "type": "停會",
       "doctor_id": null,
@@ -237,6 +183,10 @@
       "locked": true
     },
     {
+      "meeting_id": "d3993a445d3a4e29ad716a30682da71b",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-29",
       "type": "Video",
       "doctor_id": "G",
@@ -244,6 +194,10 @@
       "locked": true
     },
     {
+      "meeting_id": "445116f4aead4a0ea1e3b01497b4982c",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-30",
       "type": "綜合大會",
       "doctor_id": "A",
@@ -251,6 +205,10 @@
       "locked": true
     },
     {
+      "meeting_id": "8e06e0a64e354c9aad95390e142275ee",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2026-12-31",
       "type": "影像討論",
       "doctor_id": "F",
@@ -258,6 +216,10 @@
       "locked": true
     },
     {
+      "meeting_id": "7481b6a514234fb8823a9c42e0a3cfef",
+      "period": null,
+      "time": "",
+      "expected_attendees": null,
       "date": "2027-01-01",
       "type": "停會",
       "doctor_id": null,
@@ -265,6 +227,10 @@
       "locked": true
     },
     {
+      "meeting_id": "3ab49ad0ce3a4a15bcf61d501f22f204",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-06",
       "type": "Video",
       "doctor_id": "F",
@@ -272,6 +238,10 @@
       "locked": true
     },
     {
+      "meeting_id": "a881ca4078334e468c4a0c3bd8ca8664",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-07",
       "type": "Video",
       "doctor_id": "C",
@@ -279,6 +249,10 @@
       "locked": true
     },
     {
+      "meeting_id": "5456ec19a7ad49fc868e67fdd62b477d",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-08",
       "type": "Video",
       "doctor_id": "G",
@@ -286,6 +260,10 @@
       "locked": true
     },
     {
+      "meeting_id": "81724bfbef7643f2b0414f300bcfe9eb",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-12",
       "type": "Video",
       "doctor_id": "B",
@@ -293,6 +271,10 @@
       "locked": true
     },
     {
+      "meeting_id": "62ce525e61c547bba7d04edf2ea82191",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-13",
       "type": "VS research meeting",
       "doctor_id": "F",
@@ -300,6 +282,10 @@
       "locked": true
     },
     {
+      "meeting_id": "e24adc3a41c54537a477a6500c40c6fe",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-14",
       "type": "科事務會議",
       "doctor_id": "A",
@@ -307,6 +293,10 @@
       "locked": true
     },
     {
+      "meeting_id": "6f47873190524b41a383a693aacb569b",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-15",
       "type": "Video",
       "doctor_id": "C",
@@ -314,6 +304,10 @@
       "locked": true
     },
     {
+      "meeting_id": "eb1bde8ba7af48aca0d6b528258cb8e3",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-20",
       "type": "綜合大會",
       "doctor_id": "E",
@@ -321,6 +315,10 @@
       "locked": true
     },
     {
+      "meeting_id": "e948a744382247b5ba8c041f75407a87",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-21",
       "type": "Case & Clinical pearls",
       "doctor_id": "A",
@@ -328,6 +326,10 @@
       "locked": true
     },
     {
+      "meeting_id": "d8c2b3a1c17a4ad888bbaf3cee826653",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-26",
       "type": "VS research meeting",
       "doctor_id": "G",
@@ -335,6 +337,10 @@
       "locked": true
     },
     {
+      "meeting_id": "5cc22c1dee7841a78fd23e6ac0815234",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-27",
       "type": "RRC會議",
       "doctor_id": "B",
@@ -342,6 +348,10 @@
       "locked": true
     },
     {
+      "meeting_id": "b33b5abfe1884fbca78ded6293dc906c",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-01-28",
       "type": "影像討論",
       "doctor_id": "D",
@@ -349,6 +359,10 @@
       "locked": true
     },
     {
+      "meeting_id": "942d5a23fd4a45bea224ede9ac1c6fb9",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-01",
       "type": "Video",
       "doctor_id": "F",
@@ -356,6 +370,10 @@
       "locked": true
     },
     {
+      "meeting_id": "0ff024ba7dff4e6a9dc17318d309d7d5",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-02",
       "type": "Video",
       "doctor_id": "B",
@@ -363,6 +381,10 @@
       "locked": true
     },
     {
+      "meeting_id": "0e88bc11b7da4f83bcb807c0fb97d43a",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-03",
       "type": "VS research meeting",
       "doctor_id": "E",
@@ -370,6 +392,10 @@
       "locked": true
     },
     {
+      "meeting_id": "b34685bf6151430ebe13a9b2ae4282a1",
+      "period": null,
+      "time": "",
+      "expected_attendees": null,
       "date": "2027-02-04",
       "type": "停會",
       "doctor_id": null,
@@ -377,6 +403,10 @@
       "locked": true
     },
     {
+      "meeting_id": "fcc91ffad4bc414a9fb3ecaab683af7f",
+      "period": null,
+      "time": "",
+      "expected_attendees": null,
       "date": "2027-02-05",
       "type": "停會",
       "doctor_id": null,
@@ -384,6 +414,10 @@
       "locked": true
     },
     {
+      "meeting_id": "d32cae5091fe4b908948d7b48e1841fc",
+      "period": null,
+      "time": "",
+      "expected_attendees": null,
       "date": "2027-02-08",
       "type": "停會",
       "doctor_id": null,
@@ -391,6 +425,10 @@
       "locked": true
     },
     {
+      "meeting_id": "d2ed3d0e936848dead9406815b941f60",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-12",
       "type": "Video",
       "doctor_id": "C",
@@ -398,6 +436,10 @@
       "locked": true
     },
     {
+      "meeting_id": "d5c1ccef0aae40bb962359daf1b0bfd2",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-16",
       "type": "Case & Clinical pearls",
       "doctor_id": "B",
@@ -405,6 +447,10 @@
       "locked": true
     },
     {
+      "meeting_id": "87c986a878164bf5974086b24fbb58fb",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-17",
       "type": "VS research meeting",
       "doctor_id": "A",
@@ -412,6 +458,10 @@
       "locked": true
     },
     {
+      "meeting_id": "a218045ae3f74f0ab39c9d0ab613b85a",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-18",
       "type": "科事務會議",
       "doctor_id": "A",
@@ -419,6 +469,10 @@
       "locked": true
     },
     {
+      "meeting_id": "a178cac1ac74418199a7b338c4a78873",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-19",
       "type": "綜合大會",
       "doctor_id": "D",
@@ -426,6 +480,10 @@
       "locked": false
     },
     {
+      "meeting_id": "80288186bb654ed4aac5cbb5553de841",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-23",
       "type": "影像討論",
       "doctor_id": "G",
@@ -433,6 +491,10 @@
       "locked": true
     },
     {
+      "meeting_id": "cfc81c4a44c540a18fe63df36e30fe3f",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-24",
       "type": "RRC會議",
       "doctor_id": "B",
@@ -440,6 +502,10 @@
       "locked": true
     },
     {
+      "meeting_id": "d59dfdd981ac45fb90597d26bae9be4f",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-25",
       "type": "Video",
       "doctor_id": "A",
@@ -447,6 +513,10 @@
       "locked": true
     },
     {
+      "meeting_id": "4a8421079481453fa769d8cfa10c5e91",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-02-26",
       "type": "Video",
       "doctor_id": "E",
@@ -454,6 +524,10 @@
       "locked": true
     },
     {
+      "meeting_id": "6be43c17cd1945a4beceb3c930914b79",
+      "period": null,
+      "time": "",
+      "expected_attendees": null,
       "date": "2027-03-01",
       "type": "停會",
       "doctor_id": null,
@@ -461,6 +535,10 @@
       "locked": true
     },
     {
+      "meeting_id": "0f0e8f6ea7674a50b2e2db70d503fddc",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-09",
       "type": "VS research meeting",
       "doctor_id": "B",
@@ -468,6 +546,10 @@
       "locked": true
     },
     {
+      "meeting_id": "fbe6b1c9710f45d4bbb32df5e6874016",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-11",
       "type": "科事務會議",
       "doctor_id": "A",
@@ -475,6 +557,10 @@
       "locked": true
     },
     {
+      "meeting_id": "df0827478bb34b3a9afad51703401b0a",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-12",
       "type": "Video",
       "doctor_id": "B",
@@ -482,6 +568,10 @@
       "locked": false
     },
     {
+      "meeting_id": "055a722bf55f439087a0eaef65c1b7e0",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-16",
       "type": "Case & Clinical pearls",
       "doctor_id": "G",
@@ -489,6 +579,10 @@
       "locked": true
     },
     {
+      "meeting_id": "8bb021fcc282447caafc80191b652fb0",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-17",
       "type": "Video",
       "doctor_id": "E",
@@ -496,6 +590,10 @@
       "locked": true
     },
     {
+      "meeting_id": "b99daaa51b1745c3815cc2df918fdb96",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-18",
       "type": "Video",
       "doctor_id": "D",
@@ -503,6 +601,10 @@
       "locked": true
     },
     {
+      "meeting_id": "57947a2dc4894a20999428d08dfc55e2",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-23",
       "type": "RRC會議",
       "doctor_id": "B",
@@ -510,6 +612,10 @@
       "locked": true
     },
     {
+      "meeting_id": "0347302482fd408b9c164b69c310fcd3",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-24",
       "type": "影像討論",
       "doctor_id": "E",
@@ -517,6 +623,10 @@
       "locked": true
     },
     {
+      "meeting_id": "1439123a128642eab68d9099833dd97e",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-25",
       "type": "VS research meeting",
       "doctor_id": "C",
@@ -524,6 +634,10 @@
       "locked": true
     },
     {
+      "meeting_id": "a4a65a47d5f0451fb4c4d23280ee8e08",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-26",
       "type": "Video",
       "doctor_id": "D",
@@ -531,6 +645,10 @@
       "locked": true
     },
     {
+      "meeting_id": "887e8c4ce9b5424db2ef934dc0ec8015",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-30",
       "type": "Video",
       "doctor_id": "A",
@@ -538,6 +656,10 @@
       "locked": true
     },
     {
+      "meeting_id": "6db457321a2b4178a68b1564be15b5c3",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-03-31",
       "type": "綜合大會",
       "doctor_id": "F",
@@ -545,6 +667,10 @@
       "locked": true
     },
     {
+      "meeting_id": "9c78301cb8ff474f90647acea410c52f",
+      "period": null,
+      "time": "",
+      "expected_attendees": null,
       "date": "2027-04-05",
       "type": "停會",
       "doctor_id": null,
@@ -552,6 +678,10 @@
       "locked": true
     },
     {
+      "meeting_id": "67167f99bc8041f799ec6544519203e0",
+      "period": null,
+      "time": "",
+      "expected_attendees": null,
       "date": "2027-04-06",
       "type": "停會",
       "doctor_id": null,
@@ -559,6 +689,10 @@
       "locked": true
     },
     {
+      "meeting_id": "cb5612cde7954fa78f8f3c6f80c1d951",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-07",
       "type": "Video",
       "doctor_id": "F",
@@ -566,6 +700,10 @@
       "locked": false
     },
     {
+      "meeting_id": "84097d6c12b04967ad4b92441e1ee051",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-08",
       "type": "科事務會議",
       "doctor_id": "A",
@@ -573,6 +711,10 @@
       "locked": true
     },
     {
+      "meeting_id": "a2b98ee98adf4d0da0e253a3ecd17b1d",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-13",
       "type": "Video",
       "doctor_id": "B",
@@ -580,6 +722,10 @@
       "locked": false
     },
     {
+      "meeting_id": "82dc52f697134c448d2ca01cb12ccfb9",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-14",
       "type": "VS research meeting",
       "doctor_id": "D",
@@ -587,6 +733,10 @@
       "locked": true
     },
     {
+      "meeting_id": "dd08ead952634e3ebff0973104aa3c78",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-15",
       "type": "Video",
       "doctor_id": "A",
@@ -594,6 +744,10 @@
       "locked": false
     },
     {
+      "meeting_id": "d100d4e8dad34becb968ab668adaddaf",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-20",
       "type": "綜合大會",
       "doctor_id": "G",
@@ -601,6 +755,10 @@
       "locked": false
     },
     {
+      "meeting_id": "e806d0d8a3ee475dba3d1160411176d4",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-21",
       "type": "RRC會議",
       "doctor_id": "B",
@@ -608,6 +766,10 @@
       "locked": true
     },
     {
+      "meeting_id": "974f8dd13fa14fc5927c30f89876d9cb",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-22",
       "type": "VS research meeting",
       "doctor_id": "F",
@@ -615,6 +777,10 @@
       "locked": true
     },
     {
+      "meeting_id": "f4f3ce76927d4a25936702f3a5797f39",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-23",
       "type": "Video",
       "doctor_id": "G",
@@ -622,6 +788,10 @@
       "locked": false
     },
     {
+      "meeting_id": "e8bdec1131cf42c78e930caa356eb738",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-27",
       "type": "影像討論",
       "doctor_id": "A",
@@ -629,6 +799,10 @@
       "locked": false
     },
     {
+      "meeting_id": "be6a42514f4b42628b9dfc9ff7391055",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-28",
       "type": "Video",
       "doctor_id": "E",
@@ -636,6 +810,10 @@
       "locked": false
     },
     {
+      "meeting_id": "95138e6000584d1889e5ac83327fde65",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-04-29",
       "type": "Case & Clinical pearls",
       "doctor_id": "C",
@@ -643,6 +821,10 @@
       "locked": false
     },
     {
+      "meeting_id": "1aa3382ddede486dac3d976584d175ff",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-11",
       "type": "Video",
       "doctor_id": "G",
@@ -650,6 +832,10 @@
       "locked": false
     },
     {
+      "meeting_id": "a3b59c948a52483883c4cb4ea9c50620",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-12",
       "type": "RRC會議",
       "doctor_id": "B",
@@ -657,6 +843,10 @@
       "locked": true
     },
     {
+      "meeting_id": "20e2938b7a7f47bab4c321c030507421",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-13",
       "type": "科事務會議",
       "doctor_id": "A",
@@ -664,6 +854,10 @@
       "locked": true
     },
     {
+      "meeting_id": "f2b3477380db4733bc8d05e38e29723c",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-18",
       "type": "VS research meeting",
       "doctor_id": "G",
@@ -671,6 +865,10 @@
       "locked": true
     },
     {
+      "meeting_id": "193251b1d734412c8ea7106dd5aa7c71",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-19",
       "type": "Case & Clinical pearls",
       "doctor_id": "D",
@@ -678,6 +876,10 @@
       "locked": false
     },
     {
+      "meeting_id": "f63607a0fb7c452aa673e5a9e755a7af",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-20",
       "type": "Video",
       "doctor_id": "A",
@@ -685,6 +887,10 @@
       "locked": false
     },
     {
+      "meeting_id": "bc0b6ae52ac243d6a17a564698580518",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-21",
       "type": "Video",
       "doctor_id": "D",
@@ -692,6 +898,10 @@
       "locked": false
     },
     {
+      "meeting_id": "a8c5f3a2665d4129b6e49632ef6aa7c9",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-24",
       "type": "Video",
       "doctor_id": "F",
@@ -699,6 +909,10 @@
       "locked": false
     },
     {
+      "meeting_id": "7940c4fef3ba43fc8376de843e9eab8f",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-25",
       "type": "綜合大會",
       "doctor_id": "B",
@@ -706,6 +920,10 @@
       "locked": false
     },
     {
+      "meeting_id": "f98d18cadb9e45c2ac3863a7ee48d505",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-26",
       "type": "VS research meeting",
       "doctor_id": "E",
@@ -713,6 +931,10 @@
       "locked": true
     },
     {
+      "meeting_id": "d0d1ca1c406043208fc0d00de20c45ef",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-27",
       "type": "影像討論",
       "doctor_id": "C",
@@ -720,6 +942,10 @@
       "locked": false
     },
     {
+      "meeting_id": "25b574d52d5a4fa5a701b20386e59962",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-05-28",
       "type": "Video",
       "doctor_id": "C",
@@ -727,6 +953,10 @@
       "locked": false
     },
     {
+      "meeting_id": "cde1139780a14253b70c1ee388e4daa1",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-02",
       "type": "Video",
       "doctor_id": "A",
@@ -734,6 +964,10 @@
       "locked": false
     },
     {
+      "meeting_id": "9075ebe63dc8436490fbc9813b58265a",
+      "period": null,
+      "time": "",
+      "expected_attendees": null,
       "date": "2027-06-09",
       "type": "停會",
       "doctor_id": null,
@@ -741,6 +975,10 @@
       "locked": true
     },
     {
+      "meeting_id": "e4fed981e02c45ae9ee33c169ef30e20",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-10",
       "type": "Video",
       "doctor_id": "D",
@@ -748,6 +986,10 @@
       "locked": false
     },
     {
+      "meeting_id": "c45fb66ba864409b9f5432d03fbc14c9",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-11",
       "type": "Video",
       "doctor_id": "E",
@@ -755,6 +997,10 @@
       "locked": false
     },
     {
+      "meeting_id": "c6ededeecb90465b88377a0e2441981e",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-15",
       "type": "Video",
       "doctor_id": "G",
@@ -762,6 +1008,10 @@
       "locked": false
     },
     {
+      "meeting_id": "5781b287b13041f1bf047bfb62c59a93",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-16",
       "type": "科事務會議",
       "doctor_id": "A",
@@ -769,6 +1019,10 @@
       "locked": true
     },
     {
+      "meeting_id": "6cc9fdebba8f43eea6b8a3f2baed7cac",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-17",
       "type": "綜合大會",
       "doctor_id": "C",
@@ -776,6 +1030,10 @@
       "locked": false
     },
     {
+      "meeting_id": "db4e020cbf95420f98a2f7e3c8ca0ba7",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-18",
       "type": "影像討論",
       "doctor_id": "B",
@@ -783,6 +1041,10 @@
       "locked": false
     },
     {
+      "meeting_id": "1476f6b082954ecbac2ac0e2cb928a59",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-22",
       "type": "Video",
       "doctor_id": "E",
@@ -790,6 +1052,10 @@
       "locked": false
     },
     {
+      "meeting_id": "c8e8161caf5e45e6baef4d7f17bd0c11",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-23",
       "type": "RRC會議",
       "doctor_id": "B",
@@ -797,6 +1063,10 @@
       "locked": true
     },
     {
+      "meeting_id": "308d91e6c80742f6a49ed73cbdd316ac",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-24",
       "type": "VS research meeting",
       "doctor_id": "A",
@@ -804,6 +1074,10 @@
       "locked": true
     },
     {
+      "meeting_id": "a56b916cb1574659b7647cad908621f5",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-29",
       "type": "VS research meeting",
       "doctor_id": "B",
@@ -811,6 +1085,10 @@
       "locked": true
     },
     {
+      "meeting_id": "f24f5d1a38a74dfb88133e758a3551a1",
+      "period": null,
+      "time": "未定",
+      "expected_attendees": null,
       "date": "2027-06-30",
       "type": "Case & Clinical pearls",
       "doctor_id": "F",
