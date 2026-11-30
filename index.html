@@ -21,7 +21,8 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 <button class="tab" id="tab-meetings" role="tab" aria-controls="panel-meetings" aria-selected="false" tabindex="-1" data-tab="meetings">會議清單</button>
 <button class="tab" id="tab-doctors" role="tab" aria-controls="panel-doctors" aria-selected="false" tabindex="-1" data-tab="doctors">醫師統計</button>
 </nav>
-<div id="status" class="sub" role="status">正在載入排程…（v5.99.9）</div>
+<div id="status" class="sub" role="status">正在載入排程…（v5.102.0）</div>
+<p id="syncStatus" class="sub" role="status">Firestore：等待同步</p>
 <div class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar">
 <div class="filterbar"><label for="month">月份 <select id="month" aria-label="行事曆月份"></select></label></div>
 <section aria-label="每週行事曆"><h2>每週晨會行事曆</h2><div class="scroll"><table class="calendar"><thead><tr><th>週次</th><th>星期一</th><th>星期二</th><th>星期三</th><th>星期四</th><th>星期五</th></tr></thead><tbody id="calendarBody"></tbody></table></div><div class="legend">會議與醫師顏色沿用 Python 排程設定。</div></section>
@@ -51,7 +52,7 @@ const firebaseConfig = {
 'use strict';
 const db=getFirestore(initializeApp(firebaseConfig));
 let live=new Map();
-function content(e){const x=live.get(e.meeting_id);return x?.active&&x.doctorId===e.doctor_id?x:e;}
+function content(e){const x=live.get(e.meeting_id);return x?.active&&x.doctorId===e.doctor_id&&normalize(x.type)===normalize(e.type)?x:e;}
 function linkLabel(u){const h=u.hostname.toLowerCase();return h==='youtu.be'||h==='youtube.com'||h.endsWith('.youtube.com')?'YouTube 影片':h==='pubmed.ncbi.nlm.nih.gov'?'PubMed 文獻':h==='doi.org'?'DOI 文獻':h;}
 
 const DEFAULT_ORDER=['科事務會議','RRC會議','VS research meeting','影像討論','綜合大會','Case & Clinical pearls','Video','TransPRK教學','專題演講','停會'];
@@ -145,7 +146,7 @@ function render(){
  }).join('');
  $('status').textContent=`${month} · 共 ${rows.filter(isActive).length} 場會議`;
 }
-fetch('./schedule.json?v=5_100_0',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(`HTTP ${r.status}：找不到 schedule.json`);return r.json()}).then(data=>{
+fetch('./schedule.json?v=5_102_0',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(`HTTP ${r.status}：找不到 schedule.json`);return r.json()}).then(data=>{
  if(!Array.isArray(data.meetings))throw Error('schedule.json 缺少 meetings 陣列');
  schedule=data;
   schedule.meetings=schedule.meetings.filter(e=>e&&typeof e==='object'&&typeof e.date==='string'&&typeof e.type==='string');
@@ -163,7 +164,7 @@ fetch('./schedule.json?v=5_100_0',{cache:'no-store'}).then(r=>{if(!r.ok)throw Er
  $('meetingType').addEventListener('change',renderMeetings);$('meetingMonth').addEventListener('change',renderMeetings);$('statsDoctor').addEventListener('change',renderDoctorStats);$('statsMonth').addEventListener('change',renderDoctorStats);
  for(const id of ['showNotes','showAttendees']){$(id).checked=false;$(id).addEventListener('change',renderMeetings)}
  render();renderMeetings();renderDoctorStats();
- onSnapshot(collection(db,'meetings'),ds=>{live=new Map(ds.docs.map(d=>[d.id,d.data()]));renderMeetings();},err=>{console.error(err);const n=document.createElement('p');n.textContent='晨會內容暫時無法同步，仍顯示原始排程。';$('status').after(n);});
+ onSnapshot(collection(db,'meetings'),{includeMetadataChanges:true},ds=>{live=new Map(ds.docs.map(d=>[d.id,d.data()]));const active=schedule.meetings.filter(isActive);const mismatch=active.filter(e=>{const x=live.get(e.meeting_id);return !x?.active||x.doctorId!==e.doctor_id||x.date!==e.date||normalize(x.type)!==normalize(e.type)||x.time!==meetingTime(e)}).length;const ids=new Set(active.map(e=>e.meeting_id));const extra=[...live].filter(([id,x])=>x.active&&!ids.has(id)).length;$('syncStatus').textContent=ds.metadata.fromCache?'Firestore：快取資料，等待伺服器確認':mismatch||extra?`Firestore：排程不一致（GitHub ${mismatch} 筆、Firestore 額外 ${extra} 筆），請管理員確認`:'Firestore：排程及內容已同步';renderMeetings();},err=>{console.error(err);$('syncStatus').textContent='Firestore：同步失敗，可能顯示先前內容或原始排程。';});
 }).catch(e=>{console.error('晨會網站錯誤',e);$('status').innerHTML=`<div class="error">無法讀取排程：${escapeHTML(e.message)}<pre style="white-space:pre-wrap;font-size:12px">${escapeHTML(e.stack||'')}</pre></div>`;});
 </script>
 </body></html>
