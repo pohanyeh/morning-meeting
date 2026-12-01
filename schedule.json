@@ -53,7 +53,7 @@
     "E": true,
     "F": true,
     "G": true,
-    "H": false
+    "H": true
   },
   "locked_empty_dates": [
     "2026-12-01",
@@ -70,9 +70,15 @@
   "meetings": [
     {
       "meeting_id": "f0931b1813954a539efafe982698345e",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "pm",
+      "time": "13:00–13:30",
+      "expected_attendees": [
+        "陳姵穎",
+        "林睿彥",
+        "陳彥廷",
+        "朱學彥",
+        "蔡宗憲"
+      ],
       "date": "2026-12-08",
       "type": "Video",
       "doctor_id": "F",
@@ -84,7 +90,10 @@
       "period": "am",
       "time": "07:30–08:00",
       "expected_attendees": [
-        "葉柏漢"
+        "葉柏漢",
+        "潘立岩",
+        "陳彥廷",
+        "蔡宗憲"
       ],
       "date": "2026-12-10",
       "type": "Video",
@@ -94,9 +103,14 @@
     },
     {
       "meeting_id": "8dcdb4b95aba431497c89bcb795a91f2",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "周宏達",
+        "林睿彥",
+        "陳彥廷",
+        "朱學彥"
+      ],
       "date": "2026-12-15",
       "type": "Video",
       "doctor_id": "B",
@@ -105,9 +119,14 @@
     },
     {
       "meeting_id": "17e5091e1e2249a4b3b9bf84902537b2",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "pm",
+      "time": "13:00–13:30",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "朱學彥",
+        "蔡宗憲"
+      ],
       "date": "2026-12-16",
       "type": "科事務會議",
       "doctor_id": "A",
@@ -116,9 +135,16 @@
     },
     {
       "meeting_id": "f3ba09e124d544e49454acf52528c399",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "潘立岩",
+        "陳彥廷",
+        "朱學彥",
+        "蔡宗憲"
+      ],
       "date": "2026-12-17",
       "type": "VS research meeting",
       "doctor_id": "D",
@@ -127,9 +153,14 @@
     },
     {
       "meeting_id": "774ad6240d8f455b8e672310ced00856",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "潘立岩",
+        "林睿彥",
+        "陳彥廷",
+        "朱學彥"
+      ],
       "date": "2026-12-18",
       "type": "Video",
       "doctor_id": "D",
@@ -138,9 +169,14 @@
     },
     {
       "meeting_id": "ecc4d379a178458f840277ae46ddcfb7",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "陳姵穎",
+        "林睿彥",
+        "陳彥廷",
+        "朱學彥"
+      ],
       "date": "2026-12-22",
       "type": "Case & Clinical pearls",
       "doctor_id": "E",
@@ -149,9 +185,14 @@
     },
     {
       "meeting_id": "27eb01560c1a4d5c8f061e8449a347e7",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "pm",
+      "time": "13:00–13:30",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "朱學彥",
+        "蔡宗憲"
+      ],
       "date": "2026-12-23",
       "type": "RRC會議",
       "doctor_id": "B",
@@ -163,7 +204,10 @@
       "period": "am",
       "time": "07:30–08:00",
       "expected_attendees": [
-        "葉柏漢"
+        "葉柏漢",
+        "潘立岩",
+        "陳彥廷",
+        "蔡宗憲"
       ],
       "date": "2026-12-24",
       "type": "VS research meeting",
@@ -184,9 +228,14 @@
     },
     {
       "meeting_id": "d3993a445d3a4e29ad716a30682da71b",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "周宏達",
+        "林睿彥",
+        "陳彥廷",
+        "朱學彥"
+      ],
       "date": "2026-12-29",
       "type": "Video",
       "doctor_id": "G",
@@ -195,9 +244,14 @@
     },
     {
       "meeting_id": "445116f4aead4a0ea1e3b01497b4982c",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "pm",
+      "time": "13:00–13:30",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "朱學彥",
+        "蔡宗憲"
+      ],
       "date": "2026-12-30",
       "type": "綜合大會",
       "doctor_id": "A",
@@ -206,9 +260,15 @@
     },
     {
       "meeting_id": "8e06e0a64e354c9aad95390e142275ee",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "pm",
+      "time": "13:00–13:30",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "潘立岩",
+        "陳彥廷",
+        "蔡宗憲"
+      ],
       "date": "2026-12-31",
       "type": "影像討論",
       "doctor_id": "F",
@@ -228,9 +288,15 @@
     },
     {
       "meeting_id": "3ab49ad0ce3a4a15bcf61d501f22f204",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "林睿彥",
+        "陳彥廷",
+        "蔡宗憲"
+      ],
       "date": "2027-01-06",
       "type": "Video",
       "doctor_id": "F",
@@ -239,9 +305,16 @@
     },
     {
       "meeting_id": "a881ca4078334e468c4a0c3bd8ca8664",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "潘立岩",
+        "陳彥廷",
+        "朱學彥",
+        "蔡宗憲"
+      ],
       "date": "2027-01-07",
       "type": "Video",
       "doctor_id": "C",
@@ -250,9 +323,14 @@
     },
     {
       "meeting_id": "5456ec19a7ad49fc868e67fdd62b477d",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "潘立岩",
+        "林睿彥",
+        "陳彥廷",
+        "朱學彥"
+      ],
       "date": "2027-01-08",
       "type": "Video",
       "doctor_id": "G",
@@ -261,9 +339,14 @@
     },
     {
       "meeting_id": "81724bfbef7643f2b0414f300bcfe9eb",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "陳姵穎",
+        "林睿彥",
+        "陳彥廷",
+        "朱學彥"
+      ],
       "date": "2027-01-12",
       "type": "Video",
       "doctor_id": "B",
@@ -272,9 +355,14 @@
     },
     {
       "meeting_id": "62ce525e61c547bba7d04edf2ea82191",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "葉柏漢",
+        "林睿彥",
+        "陳彥廷",
+        "蔡宗憲"
+      ],
       "date": "2027-01-13",
       "type": "VS research meeting",
       "doctor_id": "F",
@@ -283,9 +371,15 @@
     },
     {
       "meeting_id": "e24adc3a41c54537a477a6500c40c6fe",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "pm",
+      "time": "13:00–13:30",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "潘立岩",
+        "陳彥廷",
+        "蔡宗憲"
+      ],
       "date": "2027-01-14",
       "type": "科事務會議",
       "doctor_id": "A",
@@ -294,9 +388,13 @@
     },
     {
       "meeting_id": "6f47873190524b41a383a693aacb569b",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "pm",
+      "time": "13:00–13:30",
+      "expected_attendees": [
+        "葉柏漢",
+        "林睿彥",
+        "朱學彥"
+      ],
       "date": "2027-01-15",
       "type": "Video",
       "doctor_id": "C",
@@ -305,9 +403,15 @@
     },
     {
       "meeting_id": "eb1bde8ba7af48aca0d6b528258cb8e3",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "林睿彥",
+        "陳彥廷",
+        "蔡宗憲"
+      ],
       "date": "2027-01-20",
       "type": "綜合大會",
       "doctor_id": "E",
@@ -316,9 +420,16 @@
     },
     {
       "meeting_id": "e948a744382247b5ba8c041f75407a87",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "周宏達",
+        "葉柏漢",
+        "潘立岩",
+        "陳彥廷",
+        "朱學彥",
+        "蔡宗憲"
+      ],
       "date": "2027-01-21",
       "type": "Case & Clinical pearls",
       "doctor_id": "A",
@@ -327,9 +438,14 @@
     },
     {
       "meeting_id": "d8c2b3a1c17a4ad888bbaf3cee826653",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "陳姵穎",
+        "林睿彥",
+        "陳彥廷",
+        "朱學彥"
+      ],
       "date": "2027-01-26",
       "type": "VS research meeting",
       "doctor_id": "G",
@@ -349,9 +465,14 @@
     },
     {
       "meeting_id": "b33b5abfe1884fbca78ded6293dc906c",
-      "period": null,
-      "time": "未定",
-      "expected_attendees": null,
+      "period": "am",
+      "time": "07:30–08:00",
+      "expected_attendees": [
+        "葉柏漢",
+        "潘立岩",
+        "陳彥廷",
+        "蔡宗憲"
+      ],
       "date": "2027-01-28",
       "type": "影像討論",
       "doctor_id": "D",
