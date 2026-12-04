@@ -16,6 +16,7 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 .exportbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.exportbar button{font:inherit;color:#fff;background:#345c8b;border:1px solid #607087;border-radius:8px;padding:10px 14px;cursor:pointer}.exportbar button:disabled{opacity:.5}#printSheet{display:none}
 @page{size:A4 landscape;margin:12mm}
 @media print{html,body{background:white!important;color:black!important;color-scheme:light}body>main{display:none!important}#printSheet{display:block!important;font:10pt Arial,"Microsoft JhengHei",sans-serif;color:black}#printSheet h1{font-size:17pt}#printSheet p{font-size:10pt}#printSheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt}#printSheet th,#printSheet td{border:1px solid #777;padding:5px;vertical-align:top;color:black;background:white;white-space:pre-wrap;overflow-wrap:anywhere}#printSheet thead{display:table-header-group}#printSheet tr{break-inside:avoid;page-break-inside:avoid}}
+[hidden]{display:none!important}.meeting[data-date]{cursor:pointer;display:block;width:100%;border:0;text-align:left;font:inherit}.meeting[data-date][aria-pressed="true"]{outline:3px solid #93c5fd;outline-offset:2px}#meetDetail{scroll-margin-top:12px}#meetDetail a,#meetClose{display:inline-block;padding:12px 16px;border-radius:8px;background:#2563eb;color:white;text-decoration:none;border:0;font:inherit;min-height:44px}#meetClose{float:right;background:#374151}#meetDetail p{overflow-wrap:anywhere}@media(max-width:780px){#meetAction a{display:block;text-align:center}}
 </style>
 </head>
 <body><main>
@@ -25,10 +26,10 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 <button class="tab" id="tab-meetings" role="tab" aria-controls="panel-meetings" aria-selected="false" tabindex="-1" data-tab="meetings">會議清單</button>
 <button class="tab" id="tab-doctors" role="tab" aria-controls="panel-doctors" aria-selected="false" tabindex="-1" data-tab="doctors">醫師統計</button>
 </nav>
-<div id="status" class="sub" role="status">正在載入排程…（v5.107.0）</div>
+<div id="status" class="sub" role="status">正在載入排程…（v5.108.0）</div>
 <p id="syncStatus" class="sub" role="status">Firestore：等待同步</p>
 <div class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar">
-<div class="filterbar"><label for="month">月份 <select id="month" aria-label="行事曆月份"></select></label></div>
+<section id="meetDetail" hidden><button id="meetClose" aria-label="關閉晨會資訊">×</button><h2 id="meetTitle"></h2><p id="meetInfo"></p><p id="meetTopic"></p><p id="meetState" role="status"></p><div id="meetAction"></div></section><div class="filterbar"><label for="month">月份 <select id="month" aria-label="行事曆月份"></select></label></div>
 <section aria-label="每週行事曆"><h2>每週晨會行事曆</h2><div class="scroll"><table class="calendar"><thead><tr><th>週次</th><th>星期一</th><th>星期二</th><th>星期三</th><th>星期四</th><th>星期五</th></tr></thead><tbody id="calendarBody"></tbody></table></div><div class="legend">會議與醫師顏色沿用 Python 排程設定。</div></section>
 <div class="stats"><section><h2>本月各會議數量</h2><div class="scroll"><table><thead><tr><th>會議種類</th><th class="number">場次</th><th>負責醫師</th></tr></thead><tbody id="typeBody"></tbody></table></div><p class="summary" id="typeSummary"></p></section><section><h2>本月各醫師場次</h2><div class="scroll"><table><thead><tr><th>醫師姓名</th><th class="number">全部場次</th><th class="number">平均分配計數</th></tr></thead><tbody id="doctorBody"></tbody></table></div><p class="summary">平均分配計數不含科事務會議及 RRC 會議。</p></section></div>
 </div>
@@ -43,7 +44,8 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 </main><div id="printSheet" aria-hidden="true"></div>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import {getFirestore,collection,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {getFirestore,collection,onSnapshot,doc,getDocFromServer} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 const firebaseConfig = {
     apiKey: "AIzaSyDcLB3Xb4n4-n7kB0ONFLNDBIme04w3Ie8",
     authDomain: "tucheng-morning-meeting.firebaseapp.com",
@@ -54,7 +56,7 @@ const firebaseConfig = {
   };
 
 'use strict';
-const db=getFirestore(initializeApp(firebaseConfig));
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 let live=new Map();
 function content(e){const x=live.get(e.meeting_id);return x?.active&&x.doctorId===e.doctor_id&&normalize(x.type)===normalize(e.type)?x:e;}
 function linkLabel(u){const h=u.hostname.toLowerCase();return h==='youtu.be'||h==='youtube.com'||h.endsWith('.youtube.com')?'YouTube 影片':h==='pubmed.ncbi.nlm.nih.gov'?'PubMed 文獻':h==='doi.org'?'DOI 文獻':h;}
@@ -142,11 +144,11 @@ function render(){
      const bg=safeColor(schedule.meeting_colors?.[t]||schedule.meeting_colors?.[e.type],'#dbeafe');
      const doctorBg=safeColor(schedule.doctor_colors?.[e.doctor_id],'#334155');
      const doctorLabel=t==='停會'?'':`<span class="doctor" style="background:${doctorBg}">${escapeHTML(name)}</span>`;
-     return `<td><div class="date">${pad(m)}-${pad(day)}</div><div class="meeting" style="background:${bg}">${cancelled(e)?'':`<div class="meeting-time">${meetingTime(e)}</div>`}<div class="meeting-title">${escapeHTML(t)}</div>${doctorLabel}</div></td>`;
+     return `<td><div class="date">${pad(m)}-${pad(day)}</div><button type="button" class="meeting" data-date="${key}" aria-pressed="false" style="background:${bg}">${cancelled(e)?'':`<div class="meeting-time">${meetingTime(e)}</div>`}<div class="meeting-title">${escapeHTML(t)}</div>${doctorLabel}</button></td>`;
    }).join('');
    calendar+=`<tr><td class="week">第 ${++week} 週</td>${cells}</tr>`;
  }
- $('calendarBody').innerHTML=calendar;
+ $('calendarBody').innerHTML=calendar;markSelection();
  const typeCounts=new Map();const total=new Map();const fair=new Map();
  for(const e of rows){const t=normalize(e.type),d=e.doctor_id;
   typeCounts.set(t,(typeCounts.get(t)||0)+1);if(!isActive(e))continue;total.set(d,(total.get(d)||0)+1);
@@ -168,6 +170,20 @@ function render(){
  }).join('');
  $('status').textContent=`${month} · 共 ${rows.filter(isActive).length} 場會議`;
 }
+function meetWindow(date,period,now=Date.now()){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['am','pm'].includes(period))return null;const start=Date.parse(date+'T'+(period==='am'?'07:30:00':'13:00:00')+'+08:00');return {open:start-900000,end:start+1800000,start,now};}
+function meetURL(v){return typeof v==='string'&&/^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/.test(v)?v:'';}
+let selectedDate='',dismissed=new Set(),publicMeet=null,privateMeet=null,meetEpoch=0;
+function markSelection(){for(const b of document.querySelectorAll('[data-date]'))b.setAttribute('aria-pressed',String(b.dataset.date===selectedDate));}
+function closeMeet(){if(selectedDate)dismissed.add(selectedDate);selectedDate='';drawMeet();markSelection();}
+function selectMeet(date,scroll=false){selectedDate=date;drawMeet();markSelection();if(scroll&&matchMedia('(max-width:780px)').matches)$('meetDetail').scrollIntoView({block:'start',behavior:'auto'});}
+$('meetClose').onclick=closeMeet;
+$('calendarBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-date]');if(b){if(selectedDate===b.dataset.date)closeMeet();else selectMeet(b.dataset.date,true);}});
+function drawMeet(){const e=schedule?.meetings.find(x=>x.date===selectedDate);$('meetDetail').hidden=!e;const root=$('meetAction');root.replaceChildren();if(!e)return;$('meetTitle').textContent=e.date+' · '+normalize(e.type);$('meetInfo').textContent=meetingTime(e)+(isActive(e)?' · '+nameOf(e):'');$('meetTopic').textContent='晨會主題：'+topic(e);const w=meetWindow(e.date,e.period),state=$('meetState');if(!isActive(e)||!w){state.textContent=cancelled(e)?'本日停會':'會議時間未定';return;}if(publicMeet!==true){state.textContent=publicMeet===false?'線上晨會尚未啟用':'線上設定讀取中或無法取得';return;}if(w.now<w.open){state.textContent='會議前 15 分鐘開放加入';return;}if(w.now>=w.end){state.textContent='網站加入時段已結束';return;}state.textContent='線上晨會開放加入';const link=document.createElement('a');if(privateMeet?.enabled&&meetURL(privateMeet.url)){link.href=privateMeet.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='加入 Google Meet';}else{link.href='./staff.html?meetDate='+encodeURIComponent(e.date);link.textContent='醫師登入／加入 Google Meet';}root.append(link);}
+function tickMeet(){if(schedule&&!selectedDate&&publicMeet===true&& !$('panel-calendar').hidden){const e=schedule.meetings.find(x=>{const w=meetWindow(x.date,x.period);return isActive(x)&&w&&w.now>=w.open&&w.now<w.end&&!dismissed.has(x.date);});if(e){if($('month').value!==e.date.slice(0,7)){$('month').value=e.date.slice(0,7);render();}selectMeet(e.date);}}drawMeet();}
+onSnapshot(doc(db,'settings','meetPublic'),{includeMetadataChanges:true},d=>{publicMeet=d.metadata.fromCache?null:d.exists()&&d.data().enabled===true;tickMeet();},()=>{publicMeet=null;drawMeet();});
+let stopMeet=null;onAuthStateChanged(auth,u=>{++meetEpoch;if(stopMeet)stopMeet();stopMeet=null;privateMeet=null;drawMeet();if(u){const n=meetEpoch;stopMeet=onSnapshot(doc(db,'settings','meetPrivate'),{includeMetadataChanges:true},d=>{if(n!==meetEpoch)return;privateMeet=!d.metadata.fromCache&&d.exists()?d.data():null;drawMeet();},()=>{privateMeet=null;drawMeet();});}});
+setInterval(tickMeet,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickMeet()});
+
 fetch('./schedule.json?v=5_102_0',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(`HTTP ${r.status}：找不到 schedule.json`);return r.json()}).then(data=>{
  if(!Array.isArray(data.meetings))throw Error('schedule.json 缺少 meetings 陣列');
  schedule=data;
@@ -178,15 +194,15 @@ fetch('./schedule.json?v=5_102_0',{cache:'no-store'}).then(r=>{if(!r.ok)throw Er
  const months=[...new Set(data.meetings.filter(e=>e&&e.date).map(e=>String(e.date).slice(0,7)))].sort();
  if(!months.length)throw Error('沒有可顯示的排程');
  $('month').innerHTML=months.map(m=>`<option value="${escapeHTML(m)}">${escapeHTML(m)}</option>`).join('');
- $('month').addEventListener('change',render);
+ $('month').addEventListener('change',()=>{closeMeet();render()});
  const typeOptions=['全部',...meetingTypes()];$('meetingType').innerHTML=typeOptions.map(t=>`<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('');
  for(const id of ['meetingMonth','statsMonth'])$(id).innerHTML=['全部',...months].map(m=>`<option value="${escapeHTML(m)}">${escapeHTML(m==='全部'?'全部月份':m)}</option>`).join('');
  const ids=[...new Set([...Object.keys(schedule.doctors||{}),...schedule.meetings.filter(isActive).map(e=>e.doctor_id)])].sort();
  $('statsDoctor').innerHTML='<option value="全部">全部醫師</option>'+ids.map(d=>`<option value="${escapeHTML(d)}">${escapeHTML(schedule.doctors?.[d]||schedule.meetings.find(e=>isActive(e)&&e.doctor_id===d)?.doctor_name||d)}</option>`).join('');
  $('meetingType').addEventListener('change',renderMeetings);$('meetingMonth').addEventListener('change',renderMeetings);$('statsDoctor').addEventListener('change',renderDoctorStats);$('statsMonth').addEventListener('change',renderDoctorStats);
  for(const id of ['showNotes','showAttendees']){$(id).checked=false;$(id).addEventListener('change',renderMeetings)}
- render();renderMeetings();renderDoctorStats();$('printMeetings').disabled=false;$('wordMeetings').disabled=false;
- onSnapshot(collection(db,'meetings'),{includeMetadataChanges:true},ds=>{live=new Map(ds.docs.map(d=>[d.id,d.data()]));const active=schedule.meetings.filter(isActive);const mismatch=active.filter(e=>{const x=live.get(e.meeting_id);return !x?.active||x.doctorId!==e.doctor_id||x.date!==e.date||normalize(x.type)!==normalize(e.type)||x.time!==meetingTime(e)}).length;const ids=new Set(active.map(e=>e.meeting_id));const extra=[...live].filter(([id,x])=>x.active&&!ids.has(id)).length;$('syncStatus').textContent=ds.metadata.fromCache?'Firestore：快取資料，等待伺服器確認':mismatch||extra?`Firestore：排程不一致（GitHub ${mismatch} 筆、Firestore 額外 ${extra} 筆），請管理員確認`:'Firestore：排程及內容已同步';renderMeetings();},err=>{console.error(err);$('syncStatus').textContent='Firestore：同步失敗，可能顯示先前內容或原始排程。';});
+ render();renderMeetings();renderDoctorStats();tickMeet();$('printMeetings').disabled=false;$('wordMeetings').disabled=false;
+ onSnapshot(collection(db,'meetings'),{includeMetadataChanges:true},ds=>{live=new Map(ds.docs.map(d=>[d.id,d.data()]));const active=schedule.meetings.filter(isActive);const mismatch=active.filter(e=>{const x=live.get(e.meeting_id);return !x?.active||x.doctorId!==e.doctor_id||x.date!==e.date||normalize(x.type)!==normalize(e.type)||x.time!==meetingTime(e)}).length;const ids=new Set(active.map(e=>e.meeting_id));const extra=[...live].filter(([id,x])=>x.active&&!ids.has(id)).length;$('syncStatus').textContent=ds.metadata.fromCache?'Firestore：快取資料，等待伺服器確認':mismatch||extra?`Firestore：排程不一致（GitHub ${mismatch} 筆、Firestore 額外 ${extra} 筆），請管理員確認`:'Firestore：排程及內容已同步';renderMeetings();drawMeet();},err=>{console.error(err);$('syncStatus').textContent='Firestore：同步失敗，可能顯示先前內容或原始排程。';});
 }).catch(e=>{console.error('晨會網站錯誤',e);$('status').innerHTML=`<div class="error">無法讀取排程：${escapeHTML(e.message)}<pre style="white-space:pre-wrap;font-size:12px">${escapeHTML(e.stack||'')}</pre></div>`;});
 </script>
 </body></html>
