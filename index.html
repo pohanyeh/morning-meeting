@@ -26,7 +26,7 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 <button class="tab" id="tab-meetings" role="tab" aria-controls="panel-meetings" aria-selected="false" tabindex="-1" data-tab="meetings">會議清單</button>
 <button class="tab" id="tab-doctors" role="tab" aria-controls="panel-doctors" aria-selected="false" tabindex="-1" data-tab="doctors">醫師統計</button>
 </nav>
-<div id="status" class="sub" role="status">正在載入排程…（v5.108.6）</div>
+<div id="status" class="sub" role="status">正在載入排程…（v5.108.3）</div>
 <p id="syncStatus" class="sub" role="status">Firestore：等待同步</p>
 <div class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar">
 <section id="meetAlways" hidden><h2>Google Meet 線上晨會</h2><p>永久開放 · 不受日期及時間限制</p><div id="meetAlwaysAction"></div></section><div id="meetWrap" hidden><section id="meetDetail"><button id="meetClose" aria-label="關閉晨會資訊">×</button><h2 id="meetTitle"></h2><p id="meetInfo"></p><p id="meetTopic"></p><div id="meetNotes" class="detailNotes notes-col"></div><p id="meetAttendees"></p><p id="meetState" role="status"></p><div id="meetAction"></div></section></div><div class="filterbar"><label for="month">月份 <select id="month" aria-label="行事曆月份"></select></label></div>
@@ -46,7 +46,14 @@ main{max-width:1500px;margin:auto;padding:26px 22px 50px}header{display:flex;jus
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getFirestore,collection,onSnapshot,doc,getDocFromServer} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithCredential,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import {firebaseConfig, googleClientId} from './firebase-config.js';
+const firebaseConfig = {
+    apiKey: "AIzaSyDcLB3Xb4n4-n7kB0ONFLNDBIme04w3Ie8",
+    authDomain: "tucheng-morning-meeting.firebaseapp.com",
+    projectId: "tucheng-morning-meeting",
+    storageBucket: "tucheng-morning-meeting.firebasestorage.app",
+    messagingSenderId: "287862934096",
+    appId: "1:287862934096:web:e2a99e4f8b5f6a4affdf55"
+  };
 
 'use strict';
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
@@ -189,7 +196,7 @@ $('login').onclick=()=>{if(!embedded)signInWithPopup(auth,new GoogleAuthProvider
 if(!embedded){
  $('gisStatus').textContent='正在載入 Google 登入…';
  const gisScript=document.createElement('script');gisScript.src='https://accounts.google.com/gsi/client';gisScript.async=true;
- gisScript.onload=()=>{try{google.accounts.id.initialize({client_id:googleClientId,ux_mode:'popup',auto_select:false,callback:async response=>{if(!response.credential){$('gisStatus').textContent='未取得 Google 登入憑證，請重試。';return}try{$('gisStatus').textContent='正在驗證登入…';await signInWithCredential(auth,GoogleAuthProvider.credential(response.credential));$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='登入失敗，請重試或使用備用登入。';fail(err)}}});google.accounts.id.renderButton($('gisButton'),{theme:'outline',size:'large',text:'signin_with',locale:'zh-TW'});$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='Google 登入載入失敗，請使用備用登入。'}};
+ gisScript.onload=()=>{try{google.accounts.id.initialize({client_id:'287862934096-qm828t5abiu32a90fcov0869mndd2s4g.apps.googleusercontent.com',ux_mode:'popup',auto_select:false,callback:async response=>{if(!response.credential){$('gisStatus').textContent='未取得 Google 登入憑證，請重試。';return}try{$('gisStatus').textContent='正在驗證登入…';await signInWithCredential(auth,GoogleAuthProvider.credential(response.credential));$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='登入失敗，請重試或使用備用登入。';fail(err)}}});google.accounts.id.renderButton($('gisButton'),{theme:'outline',size:'large',text:'signin_with',locale:'zh-TW'});$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='Google 登入載入失敗，請使用備用登入。'}};
  gisScript.onerror=()=>{$('gisStatus').textContent='Google 登入載入失敗，請使用備用登入。'};document.head.appendChild(gisScript);
 }
 

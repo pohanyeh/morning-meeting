@@ -3,7 +3,14 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithCredential,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer,getDocsFromServer,collection,setDoc,updateDoc,serverTimestamp,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-import {firebaseConfig, googleClientId} from './firebase-config.js';
+const firebaseConfig = {
+    apiKey: "AIzaSyDcLB3Xb4n4-n7kB0ONFLNDBIme04w3Ie8",
+    authDomain: "tucheng-morning-meeting.firebaseapp.com",
+    projectId: "tucheng-morning-meeting",
+    storageBucket: "tucheng-morning-meeting.firebasestorage.app",
+    messagingSenderId: "287862934096",
+    appId: "1:287862934096:web:e2a99e4f8b5f6a4affdf55"
+  };
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let key=null,epoch=0,values={},priority={},baseline="",saving=false;const snapshot=()=>JSON.stringify([values,priority]);const dirty=()=>!!key&&snapshot()!==baseline;window.addEventListener("beforeunload",e=>{if(dirty()){e.preventDefault();e.returnValue=""}});const keys=['odd','even'].flatMap(w=>Array.from({length:10},(_,i)=>w+'_'+i));const msg=s=>$('status').textContent=s;const fail=e=>msg('操作失敗：'+(e.code||e.message));
 const weeks=['odd','even'], days=weeks.flatMap(w=>Array.from({length:5},(_,d)=>w+'_'+d));
@@ -20,7 +27,7 @@ $('login').onclick=()=>{if(!embedded)signInWithPopup(auth,new GoogleAuthProvider
 if(!embedded){
  $('gisStatus').textContent='正在載入 Google 登入…';
  const gisScript=document.createElement('script');gisScript.src='https://accounts.google.com/gsi/client';gisScript.async=true;
- gisScript.onload=()=>{try{google.accounts.id.initialize({client_id:googleClientId,ux_mode:'popup',auto_select:false,callback:async response=>{if(!response.credential){$('gisStatus').textContent='未取得 Google 登入憑證，請重試。';return}try{$('gisStatus').textContent='正在驗證登入…';await signInWithCredential(auth,GoogleAuthProvider.credential(response.credential));$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='登入失敗，請重試或使用備用登入。';fail(err)}}});google.accounts.id.renderButton($('gisButton'),{theme:'outline',size:'large',text:'signin_with',locale:'zh-TW'});$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='Google 登入載入失敗，請使用備用登入。'}};
+ gisScript.onload=()=>{try{google.accounts.id.initialize({client_id:'287862934096-qm828t5abiu32a90fcov0869mndd2s4g.apps.googleusercontent.com',ux_mode:'popup',auto_select:false,callback:async response=>{if(!response.credential){$('gisStatus').textContent='未取得 Google 登入憑證，請重試。';return}try{$('gisStatus').textContent='正在驗證登入…';await signInWithCredential(auth,GoogleAuthProvider.credential(response.credential));$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='登入失敗，請重試或使用備用登入。';fail(err)}}});google.accounts.id.renderButton($('gisButton'),{theme:'outline',size:'large',text:'signin_with',locale:'zh-TW'});$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='Google 登入載入失敗，請使用備用登入。'}};
  gisScript.onerror=()=>{$('gisStatus').textContent='Google 登入載入失敗，請使用備用登入。'};document.head.appendChild(gisScript);
 }
 $('logout').onclick=()=>{if(!(dirty()||meetingDirty())||confirm('尚未儲存，確定登出？'))signOut(auth).catch(fail)};

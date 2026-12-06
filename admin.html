@@ -3,7 +3,14 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer,getDocsFromServer,collection,writeBatch,runTransaction,setDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-import {firebaseConfig, googleClientId} from './firebase-config.js';
+const firebaseConfig = {
+    apiKey: "AIzaSyDcLB3Xb4n4-n7kB0ONFLNDBIme04w3Ie8",
+    authDomain: "tucheng-morning-meeting.firebaseapp.com",
+    projectId: "tucheng-morning-meeting",
+    storageBucket: "tucheng-morning-meeting.firebasestorage.app",
+    messagingSenderId: "287862934096",
+    appId: "1:287862934096:web:e2a99e4f8b5f6a4affdf55"
+  };
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let records=[],editing=null,admin=false,epoch=0;
 const msg=s=>$('status').textContent=s;const fail=e=>msg('操作失敗：'+(e.code||e.message));
 for(const x of 'ABCDEFGH')$('doctor').add(new Option(x,x));
