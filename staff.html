@@ -1,22 +1,294 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex">
-<title>土城眼科晨會｜系統維護中</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f1f6f8;color:#183044;font:1.06rem/1.8 system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:1.25rem}
-main{max-width:32rem;background:white;padding:clamp(1.3rem,6vw,2.8rem);border-radius:16px;box-shadow:0 10px 35px #1636460d;border-top:5px solid #137571}
-header{color:#126663;font-size:.95rem;font-weight:600;letter-spacing:.08em}
-h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.4;margin:1em 0 .5em}p{margin:.45em 0}footer{padding-top:1em;border-top:1px solid #dbe5eb;color:#415a6d;margin-top:1.5em}
-</style>
-</head>
-<body><main>
-<header>土城眼科晨會</header>
-<h1>系統維護中</h1>
-<p>目前暫停編輯與送出。若其他分頁還有未儲存的內容，請先保留該分頁。</p>
-<p>若剛才已送出，請在服務恢復後先確認結果，避免重複送出。</p>
-<footer>晨會請依原通知參加。</footer>
-</main></body></html>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>醫師個人後台</title><style>
+*{box-sizing:border-box}body{background:#101827;color:#e2e8f0;font:16px system-ui,sans-serif;margin:0}main{max-width:1050px;margin:auto;padding:24px}section{background:#1d293b;border-radius:12px;padding:20px;margin:16px 0}button,input,select{font:inherit;padding:10px;border:1px solid #52647e;border-radius:7px;background:#24344a;color:#fff}button{cursor:pointer;background:#345c8b}button:disabled{opacity:.5;cursor:default}label{display:grid;gap:6px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px;border-bottom:1px solid #40516a}small,p{color:#b5c5db}.scroll{overflow:auto}[hidden]{display:none!important}#status{white-space:pre-wrap}nav{display:flex;gap:8px;flex-wrap:wrap}h1{font-size:25px}h2{font-size:19px}label,input,select{min-width:0}input,select{width:100%}td label{display:flex;align-items:center;gap:8px}td input{width:auto} .slots{min-width:580px}td label{white-space:nowrap}textarea{font:inherit;background:#24344a;color:white;border:1px solid #52647e;border-radius:7px;padding:10px;width:100%;min-height:80px}#meetingEditor section{border:1px solid #52647e}#meetingEditor label{margin:10px 0}#meetingEditor input{margin:4px 0}#meetingEditor nav{margin-bottom:12px}#meetingEditor nav button{background:#24344a}#meetingEditor nav button[aria-pressed="true"]{background:#2563eb;border-color:#93c5fd}textarea::placeholder{color:#94a3b8}@media(max-width:600px){main{padding:12px}section{padding:12px}#meetingEditor section{margin:10px 0}button,input,select,textarea{font-size:16px}nav button{min-height:44px}#meetingEditor h3{overflow-wrap:anywhere}}</style><main><h1>土城長庚眼科｜醫師個人後台</h1><p>V5.108.2</p><section><h2 id="identity" hidden></h2><p id="loginEmail" hidden></p><div id="gisLogin" hidden><div id="gisButton"></div><p id="gisStatus" role="status"></p></div><div id="browserNotice" hidden style="border:1px solid #fbbf24;padding:12px;border-radius:8px;color:#fde68a">請使用 Safari 或 Chrome 開啟原始網址，再登入。<br><button id="copyLoginUrl">複製網址</button></div><button id="login">備用 Google 登入</button><button id="logout" hidden>登出</button><p id="status" role="status"></p></section><section id="meetJoin" hidden><h2>線上晨會</h2><p id="meetJoinState" role="status"></p><a id="meetJoinLink" hidden target="_blank" rel="noopener noreferrer" style="display:block;background:#2563eb;color:white;padding:14px;border-radius:8px;text-align:center">加入 Google Meet</a><p><a href="./index.html" style="color:#93c5fd">返回晨會行事曆</a></p></section><nav id="staffTabs" hidden><button id="prefTab">時段偏好</button><button id="meetingTab">我的負責會議</button><button id="chiefTab" hidden>總醫師管理</button></nav><section id="panel" hidden><p>勾選可主持時會自動勾選可參加。單雙週採 ISO 週次。</p><div style="display:flex;align-items:center;justify-content:space-between"><h3>單數週</h3></div><div class="scroll"><table class="slots"><thead><tr><th>星期</th><th>07:30–08:00</th><th>13:00–13:30</th><th>主持優先順序</th></tr></thead><tbody id="oddRows"></tbody></table></div><div style="display:flex;align-items:center;justify-content:space-between"><h3>雙數週</h3><button id="copyOdd">複製單數週</button></div><div class="scroll"><table class="slots"><thead><tr><th>星期</th><th>07:30–08:00</th><th>13:00–13:30</th><th>主持優先順序</th></tr></thead><tbody id="evenRows"></tbody></table></div><p id="count"></p><button id="save">儲存全部時段</button><p id="saveState" role="status"></p><p id="lastSaved"></p></section><section id="overview" hidden></section><section id="future" hidden><h2 id="meetingHeading">我的負責會議</h2><div id="meetingEditor"></div><button disabled>AI 自動生成主題（未來開放）</button></section></main><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithCredential,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getFirestore,doc,getDocFromServer,getDocsFromServer,collection,setDoc,runTransaction,serverTimestamp,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {firebaseConfig, googleClientId} from './mm46-b219b7e31f4008c2/firebase-config.js';
+import {createSharedWriteGuard as createWriteGuard,snapshotData,same} from './r6-c2db11c07f27f686/write-guard.mjs';
+
+
+const guardWindow='r6-20261220-rc1-724cb2b05433';
+if (new URL('.',location.href).href!=='https://pohanyeh.github.io/morning-meeting/'||firebaseConfig.projectId!=='tucheng-morning-meeting')throw Error('發布設定不符，請確認入口。');
+const conflict='資料或權限已變動，請保留輸入並重新載入後核對。';
+function equalRow(a,b){
+ if(Object.is(a,b))return true;
+ if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+ if(typeof a.isEqual==='function')return a.isEqual(b);
+ if(Object.getPrototypeOf(a)!==Object.getPrototypeOf(b))return false;
+ const ks=Object.keys(a);
+ return ks.length===Object.keys(b).length&&ks.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&equalRow(a[k],b[k]));
+}
+function readRev(d){
+ if(!Object.prototype.hasOwnProperty.call(d,'rGuard'))return 0;
+ const g=d.rGuard;
+ if(!g||typeof g.window!=='string'||!g.window||(Object.keys(g).some(k=>!['window','rev','op'].includes(k))||Object.hasOwn(g,'op')&&typeof g.op!=='string')||
+ !Number.isSafeInteger(g.rev)||g.rev<1||g.rev>=Number.MAX_SAFE_INTEGER-1)throw Error(conflict);
+ return g.rev;
+}
+function liveRow(snap,ref){
+ if(!snap.exists()||snap.ref.path!==ref.path||snap.metadata.fromCache!==false||
+ snap.metadata.hasPendingWrites!==false)throw Error(conflict);
+ return snap.data();
+}
+
+let retired=false,returning=false;
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id) || (retired?document.createElement('div'):null);const guarded=createWriteGuard({db,api:{doc,runTransaction,getDocFromServer,serverTimestamp},uid:()=>auth.currentUser?.uid,windowId:guardWindow,projectId:firebaseConfig.projectId,host:location.hostname});
+let prefView=null;let key=null,epoch=0,values={},priority={},baseline="",saving=false;const snapshot=()=>JSON.stringify([values,priority]);const dirty=()=>!!key&&snapshot()!==baseline;window.addEventListener("beforeunload",e=>{if(dirty()){e.preventDefault();e.returnValue=""}});const keys=['odd','even'].flatMap(w=>Array.from({length:10},(_,i)=>w+'_'+i));const msg=s=>$('status').textContent=s;const fail=e=>msg('操作失敗：'+(e.code||e.message));
+const weeks=['odd','even'], days=weeks.flatMap(w=>Array.from({length:5},(_,d)=>w+'_'+d));
+function both(w,d){return !!((values[w+'_'+(d*2)]&1)&&(values[w+'_'+(d*2+1)]&1))}
+function missing(){return days.filter(k=>{const [w,d]=k.split('_');return both(w,+d)&&!['am','pm'].includes(priority[k])})}
+let prefHold=null;
+function render(){for(const w of weeks){const rows=$(w+'Rows');rows.replaceChildren();for(let d=0;d<5;d++){const tr=document.createElement('tr'),td=document.createElement('td'),pk=w+'_'+d;td.textContent='週'+'一二三四五'[d];tr.append(td);for(let s=0;s<2;s++){const cell=document.createElement('td'),k=w+'_'+(d*2+s);for(const [bit,label] of [[1,'可主持'],[2,'可參加']]){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!(values[k]&bit);c.onchange=()=>{values[k]=bit===1?(c.checked?3:values[k]&2):(c.checked?values[k]|2:0);if(!both(w,d))priority[pk]='';render()};l.append(c,label);cell.append(l)}tr.append(cell)}const cell=document.createElement('td');if(both(w,d)){for(const [v,t] of [['am','上午優先'],['pm','下午優先']]){const l=document.createElement('label'),c=document.createElement('input');c.type='radio';c.name=pk;c.checked=priority[pk]===v;c.onchange=()=>{priority[pk]=v;render()};l.append(c,t);cell.append(l)}if(!priority[pk]){const hint=document.createElement('small');hint.textContent='必須選擇';hint.style.color='#fbbf24';cell.append(hint)}}else{cell.textContent='不需設定';priority[pk]=''}tr.append(cell);rows.append(tr)}}$('count').textContent='每兩週可主持 '+keys.filter(k=>values[k]&1).length+' / 20；可參加 '+keys.filter(k=>values[k]&2).length+' / 20'+(missing().length?'；尚有 '+missing().length+' 天須選擇主持優先順序':'')+(keys.some(k=>values[k]===1)?'；請確認預填主持時段的可參加勾選，或取消主持':'');$('save').disabled=!!prefHold||saving||missing().length>0||keys.some(k=>values[k]===1);if(prefHold){
+ $('saveState').textContent=prefHold.op?'前次儲存待核對，請勿重送。':'無法確認前次儲存狀態，請保留輸入並重新載入核對。';
+ $('lastSaved').textContent=prefHold.op?'待核對回執編號：'+prefHold.op:'';
+}else if(dirty()&&!saving)$('saveState').textContent='有尚未儲存的變更';}
+$('copyOdd').onclick=()=>{if(keys.some(k=>k.startsWith('even')&&values[k])&&!confirm('覆蓋雙數週設定？'))return;for(let i=0;i<10;i++)values['even_'+i]=values['odd_'+i];for(let i=0;i<5;i++)priority['even_'+i]=priority['odd_'+i]||'';render()};
+const embedded=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent);
+const originalUrl=location.origin+location.pathname;
+$('copyLoginUrl').onclick=async()=>{try{await navigator.clipboard.writeText(originalUrl);$('gisStatus').textContent='已複製網址';$('copyLoginUrl').textContent='已複製網址'}catch{window.prompt('請複製網址',originalUrl)}};
+function loginVisibility(u){$('gisLogin').hidden=!!u||embedded;$('browserNotice').hidden=!!u||!embedded;$('login').hidden=!!u||embedded;}
+loginVisibility(auth.currentUser);
+$('login').onclick=()=>{if(!embedded)signInWithPopup(auth,new GoogleAuthProvider()).catch(fail)};
+if(!embedded){
+ $('gisStatus').textContent='正在載入 Google 登入…';
+ const gisScript=document.createElement('script');gisScript.src='https://accounts.google.com/gsi/client';gisScript.async=true;
+ gisScript.onload=()=>{if(retired)return;try{google.accounts.id.initialize({client_id:googleClientId,ux_mode:'popup',auto_select:false,callback:async response=>{if(retired)return;if(!response.credential){$('gisStatus').textContent='未取得 Google 登入憑證，請重試。';return}try{$('gisStatus').textContent='正在驗證登入…';await signInWithCredential(auth,GoogleAuthProvider.credential(response.credential));$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='登入失敗，請重試或使用備用登入。';fail(err)}}});google.accounts.id.renderButton($('gisButton'),{theme:'outline',size:'large',text:'signin_with',locale:'zh-TW'});$('gisStatus').textContent=''}catch(err){$('gisStatus').textContent='Google 登入載入失敗，請使用備用登入。'}};
+ gisScript.onerror=()=>{$('gisStatus').textContent='Google 登入載入失敗，請使用備用登入。'};document.head.appendChild(gisScript);
+}
+$('logout').onclick=()=>{if(!(dirty()||meetingDirty())||confirm('尚未儲存，確定登出？'))signOut(auth).catch(fail)};
+// One listener per authorization document. No polling or write replay.
+let watch=null,shield=null;
+function cover(on,reason='正在核對使用權限，請勿重送。'){
+ const main=document.querySelector('main');
+ if(!main||retired)return;
+ if(watch?.sending){on=true;reason='正在處理儲存，結果尚未確認。請勿重送。'}
+ main.hidden=on;main.inert=on;
+ if(on&&!shield){shield=document.createElement('p');document.body.append(shield)}
+ if(shield){shield.hidden=!on;shield.textContent=on?reason:''}
+}
+function stopAccess(){
+ const prev=watch;watch=null;
+ if(prev)for(const stop of prev.stops)stop();
+}
+function currentAccess(w){
+ return !!w&&!retired&&watch===w&&epoch===w.e&&auth.currentUser?.uid===w.uid;
+}
+function authorized(){
+ return currentAccess(watch)&&!document.hidden&&watch.checked&&watch.ready.size===watch.refs.length;
+}
+function identity(s){
+ if(!s.exists())return 'absent';
+ const {enabled,role,doctorId,email}=s.data();
+ return JSON.stringify([enabled===true,role,doctorId,email]);
+}
+function freshAccess(s){return s.metadata?.fromCache===false&&s.metadata?.hasPendingWrites===false}
+function revoke(w){
+ if(!currentAccess(w))return;
+ retirePage();
+ const note=document.createElement('p');
+ note.textContent='使用權限已變更或無法確認，請重新登入。先前送出若未確認，請核對後再操作，勿重送。';
+ document.body.append(note);
+}
+function watchAccess(e,u,snaps){
+ const w=watch={e,uid:u.uid,refs:snaps.map(s=>s.ref),expected:snaps.map(identity),
+  ready:new Set(),stops:[],seq:0,checked:!document.hidden};
+ cover(true);
+ for(const [i,ref] of w.refs.entries()){
+  if(!currentAccess(w))return;
+  try{
+   const off=onSnapshot(ref,{includeMetadataChanges:true},s=>{
+    if(!currentAccess(w))return;
+    if(!freshAccess(s))w.ready.delete(i);
+    else if(identity(s)!==w.expected[i])return revoke(w);
+    else w.ready.add(i);
+    cover(!authorized());
+   },()=>revoke(w));
+   if(currentAccess(w))w.stops.push(off);else off();
+  }catch{revoke(w);return}
+ }
+}
+// Cover before entering the SDK. The existing write remains the only owner.
+function beginWrite(){
+ if(!authorized()||watch.sending)return null;
+ const w=watch;
+ w.sending=true;cover(true);
+ return async()=>{
+  if(!currentAccess(w))return;
+  w.sending=false;
+  await checkAccess();
+ };
+}
+document.addEventListener('visibilitychange',checkAccess);
+async function checkAccess(){
+ const w=watch;
+ if(!w||retired)return;
+ const seq=++w.seq;w.checked=false;cover(true);
+ if(document.hidden||!currentAccess(w)||w.sending)return;
+ try{
+  const now=await Promise.all(w.refs.map(ref=>getDocFromServer(ref)));
+  if(!currentAccess(w)||seq!==w.seq||document.hidden)return;
+  if(!now.every(freshAccess))throw Error();
+  if(now.some((s,i)=>identity(s)!==w.expected[i]))return revoke(w);
+  w.checked=true;cover(!authorized());
+  if(authorized())drawJoin();
+ }catch{
+  if(currentAccess(w)&&seq===w.seq)cover(true,'暫時無法核對權限，請恢復連線後切回本頁。請勿重送。');
+ }
+}
+const stopAuth=onAuthStateChanged(auth,async u=>{if(retired)return;const e=++epoch;stopAccess();cover(false);stopMeetJoin();prefHold=null;$('saveState').textContent='';$('lastSaved').textContent='';prefView=null;key=null;doctorId=null;staffAdmin=false;staffChief=false;chiefTypes=[];$('chiefTab').hidden=true;stopMonths();$('loginEmail').hidden=true;$('loginEmail').textContent='';$('identity').hidden=true;$('identity').textContent='';$('staffTabs').hidden=true;$('meetingEditor').replaceChildren();$('overview').hidden=true;$('overview').replaceChildren();$('panel').hidden=true;$('future').hidden=true;loginVisibility(u);$('logout').hidden=!u;values=Object.fromEntries(keys.map(k=>[k,0]));priority=Object.fromEntries(days.map(k=>[k,'']));if(!u){msg('請登入');return}try{let id=u.uid;let s=await getDocFromServer(doc(db,'users',id));if(e!==epoch||auth.currentUser?.uid!==u.uid)return;
+ const uidDoc=s;if(s.exists()&&s.data().enabled!==true){msg('此 Google 帳號尚未取得使用權限，請聯絡管理員。');return}
+ if(!s.exists()||s.data().role!=='admin'){id='invite:'+u.email.toLowerCase();s=await getDocFromServer(doc(db,'users',id))}if(e!==epoch)return;if(!s.exists()||s.data().enabled!==true||!s.data().doctorId){msg('此 Google 帳號尚未取得使用權限，請聯絡管理員。登入帳號：'+u.email);return}const pref=await getDocFromServer(doc(db,'preferences',id));if(e!==epoch)return;const local=typeof guarded.localPending==='function'?await guarded.localPending('pref'):{status:'unknown'};
+ if(e!==epoch||auth.currentUser?.uid!==u.uid)return;
+ const proof=id===u.uid?[uidDoc]:[uidDoc,s];
+ if(!proof.every(freshAccess)){msg('無法確認使用權限');return}
+ watchAccess(e,u,proof);
+ if(e!==epoch)return;
+ prefHold=local.status==='clear'?null:local;
+ prefView={hold:prefHold,ref:doc(db,'preferences',id),before:snapshotData(pref,doc(db,'preferences',id))};if(pref.exists())for(const k of keys)values[k]=pref.data().slots[k]||0;if(pref.exists())for(const k of days)priority[k]=pref.data().priority?.[k]||'';staffAdmin=s.data().role==='admin';staffChief=s.data().role==='chief';$('chiefTab').hidden=!staffChief;key=id;baseline=snapshot();if(!prefHold)showSaved(pref);$('identity').textContent=s.data().name+'（醫師 '+s.data().doctorId+'）'+(staffChief?'｜總醫師':'');$('identity').hidden=false;$('loginEmail').textContent=u.email||'';$('loginEmail').hidden=false;render();$('panel').hidden=false;doctorId=s.data().doctorId;$('staffTabs').hidden=false;showPrefs();startMeetJoin(e);msg(prefHold?'請先核對時段偏好的儲存狀態。':pref.data()?.prefilled?'管理員預填，請確認主持、參加及優先順序後儲存':pref.exists()?'已載入偏好':'尚未填寫偏好');refreshOverview(e).catch(fail)}catch(err){fail(err)}});
+function showSaved(pref){$('saveState').textContent=pref.data()?.prefilled?'管理員預填，待確認':pref.exists()?'✓ 已成功儲存':'尚未儲存';const t=pref.data()?.updatedAt?.toDate();$('lastSaved').textContent='最後儲存時間：'+(t?t.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'—')}
+async function refreshOverview(e){const ds=await getDocsFromServer(collection(db,'directory'));const data=await Promise.all(ds.docs.map(async d=>{const r=d.data(),p=await getDocFromServer(doc(db,'preferences',r.refId));return {...r,prefilled:p.data()?.prefilled===true,slots:p.data()?.slots,priority:p.data()?.priority}}));if(e!==epoch)return;drawOverview(data);$('overview').hidden=meetingMode}
+$('save').onclick=async()=>{
+ if(!authorized()||!key||!prefView||prefView.hold||missing().length||saving||guarded.locked('pref')||keys.some(k=>values[k]===1))return;
+ const e=epoch,id=key,submitted=snapshot(),valid=()=>e===epoch&&key===id&&!!auth.currentUser;
+ const [slots,priority]=JSON.parse(submitted);
+ const finish=beginWrite();if(!finish)return;
+ let failureMessage=null;
+ saving=true;$('save').disabled=true;$('saveState').textContent='儲存中…';
+ try{
+  const out=await guarded.commit('pref',[{...prefView,patch:{slots,priority},mode:'set'}],()=>authorized()&&valid());
+  if(!valid())return;
+  if(out.status==='saved'||out.status==='unchanged'){
+   const pref=await getDocFromServer(prefView.ref);const confirmed=snapshotData(pref,prefView.ref);
+   if(!valid())return;
+   if(out.status==='saved'&&confirmed?.rGuard?.op!==out.op)throw Error('已提交，但目前資料已再變動，請重新核對。');
+   if(out.status==='unchanged'&&!same(confirmed,prefView.before))
+     throw Error('時段偏好已在其他頁面變更。請重新載入核對後再編輯。');
+   prefView={...prefView,before:confirmed};baseline=submitted;
+   showSaved(pref);$('saveState').textContent=out.status==='unchanged'?'沒有異動':'已儲存並核對回執';
+   refreshOverview(e).catch(fail);
+  }
+ }catch(err){if(valid()){
+  if(err.op)prefView.hold=prefHold={op:err.op};
+  failureMessage=err.message;
+ }}
+ finally{
+  try{
+   saving=false;
+   if(valid()){render();if(failureMessage)$('saveState').textContent=failureMessage;if(guarded.locked('pref'))$('save').disabled=true;}
+  }finally{await finish()}
+ }
+};
+
+function drawOverview(data){
+ const root=$('overview');root.replaceChildren();const active=data.filter(r=>r.enabled&&r.doctorId);const filled=active.filter(r=>r.slots);const el=(tag,t,parent=root)=>{const n=document.createElement(tag);n.textContent=t;parent.append(n);return n};
+ el('h2','全體醫師時段分布');el('p',`已填寫 ${filled.filter(r=>!r.prefilled).length} / ${active.length} 位（僅統計已啟用醫師）`);
+ const mode=el('select','');mode.add(new Option('可參加人數','2'));mode.add(new Option('可主持人數','1'));const heat=el('div','');const names=el('p','點擊時段查看名單');
+ function matrix(parent,cell){parent.replaceChildren();for(const w of ['odd','even']){el('h3',w==='odd'?'單數週':'雙數週',parent);const wrap=el('div','',parent);wrap.className='scroll';const t=el('table','',wrap);let tr=el('tr','',t);for(const x of ['時段','週一','週二','週三','週四','週五'])el('th',x,tr);for(let s=0;s<2;s++){tr=el('tr','',t);el('td',s?'下午':'上午',tr);for(let d=0;d<5;d++)cell(el('td','',tr),w,d,s)}}}
+ function heatmap(){names.textContent='點擊時段查看名單';matrix(heat,(td,w,d,s)=>{const bit=+mode.value,rs=filled.filter(r=>r.slots[w+'_'+(2*d+s)]&bit);const b=el('button',filled.length?String(rs.length):'—',td);const palette=['#293548','#166534','#15803d','#16a34a','#22c55e','#4ade80','#86efac','#bbf7d0','#dcfce7'];const n=Math.min(8,rs.length);b.style.cssText=`width:100%;background:${palette[n]};color:${n>=4?'#052e16':'#ffffff'};font-weight:700;border-color:${n?'#86efac':'#52647e'}`;b.onclick=()=>names.textContent=(w==='odd'?'單數週':'雙數週')+'週'+'一二三四五'[d]+(s?'下午':'上午')+'：'+(rs.map(r=>r.name+'（'+r.doctorId+'）'+(r.prefilled?' [預填]':'')).join('、')||'無已填寫醫師符合')})}mode.onchange=heatmap;heatmap();
+ el('h2','個別醫師詳細偏好');const sel=el('select','');for(const r of active)sel.add(new Option(r.name+'（'+r.doctorId+'）',r.doctorId));const detail=el('div','');el('p','藍色：可主持及參加；綠色：僅可參加；灰色：無法出席；★ 主持優先');function show(){const r=active.find(r=>r.doctorId===sel.value);matrix(detail,(td,w,d,s)=>{const n=r?.slots?.[w+'_'+(2*d+s)];td.textContent=n===undefined?'未填寫':n===1?'預填主持':n===3?'可主持':n===2?'可參加':'無法出席';td.style.background=n===1?'#854d0e':n===3?'#2457a6':n===2?'#166534':'#334155';if(n===3&&r?.priority?.[w+'_'+d]===(s?'pm':'am'))td.textContent+=' ★'})}sel.onchange=show;show();}
+
+function meetingEditor(root, rows, all, guard){
+ root.replaceChildren();const el=(tag,t,parent=root)=>{const n=document.createElement(tag);n.textContent=t;parent.append(n);return n};
+ let selectedType='';const tabs=el('nav','');tabs.setAttribute('aria-label','會議種類');const typeButtons=[];for(const t of ['',...new Set(rows.map(x=>x.type))]){const b=el('button',(t||'所有')+' ('+rows.filter(x=>!t||x.type===t).length+')',tabs);typeButtons.push([t,b]);b.onclick=()=>{if(t===selectedType)return;if(meetingDirty()&&!confirm('有尚未儲存的內容，切換分類後仍會保留草稿。確定切換？'))return;selectedType=t;show()}}const filter=el('select','');filter.add(new Option('全部月份',''));for(const m of [...new Set(rows.map(x=>x.date.slice(0,7)))].sort())filter.add(new Option(m,m));const missing=el('input','');missing.type='checkbox';missing.style.width='auto';el('span',' 僅尚未填寫');const list=el('div','');
+ const cards=[];const accessRefresh=[];for(const x of rows.sort((a,b)=>a.date.localeCompare(b.date))){const card=el('section','',list);let opened=x.raw;cards.push([x,card]);el('h3',x.date+' · '+x.time+' · '+x.type+(all?' · '+x.doctorName:''),card);el('p','以下內容將公開，請勿填寫病人個資。',card);const field=(label,tag,val,max)=>{const l=el('label',label,card),n=el(tag,'',l);n.value=val;n.maxLength=max;return n};const topic=field('晨會主題','input',x.topic||'',300),notes=field('備註','textarea',x.notes||'',4000);notes.placeholder='選填';const linkbox=el('div','',card);el('p','參考網址（最多 10 筆）',linkbox);const inputs=[];function add(v=''){if(inputs.length>=10)return;const row=el('div','',linkbox),n=el('input','',row);n.type='url';n.placeholder='https://…';n.value=typeof v==='string'?v:'';n.maxLength=2000;inputs.push(n);const del=el('button','移除',row);del.onclick=()=>{inputs.splice(inputs.indexOf(n),1);row.remove();mark()};n.oninput=()=>mark()};for(const v of (Array.isArray(x.links)?x.links:[]))add(v);const plus=el('button','＋ 新增參考網址',card);plus.onclick=()=>add();const state=el('p','最後儲存：'+(x.updatedAt?.toDate()?.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})||'尚未儲存')+(x.updatedByDoctorId?' · 醫師 '+x.updatedByDoctorId:''),card);const save=el('button','儲存',card);let base=JSON.stringify([topic.value,notes.value,inputs.map(n=>n.value)]);const current=()=>JSON.stringify([topic.value,notes.value,inputs.map(n=>n.value)]);function mark(){card.dataset.dirty=String(current()!==base);if(locked||writing)return;if(card.dataset.dirty==='true')state.textContent='尚未儲存'}topic.oninput=notes.oninput=mark;const access=el('p','',card);let busy=false;const allowed=()=>staffAdmin||(openMonths103.includes(x.date.slice(0,7))&&(x.doctorId===doctorId||(staffChief&&chiefTypes.includes(x.type))));const applyAccess=()=>{const ok=allowed();access.textContent=ok?'已開放填寫':'🔒 此月份尚未開放填寫（唯讀）';for(const n of card.querySelectorAll('input,textarea,button'))n.disabled=!ok||busy||(n===save&&locked);};accessRefresh.push(applyAccess);
+let writing=false,locked=false;
+const uid=auth.currentUser?.uid;
+const canSave=()=>!!uid&&guard()&&auth.currentUser?.uid===uid&&card.isConnected&&allowed();
+save.onclick=async()=>{
+ if(writing||locked||!canSave())return;
+ const submitted=current(), before=JSON.parse(base), now=JSON.parse(submitted);
+ const patch={};
+ if(now[0]!==before[0])patch.topic=now[0].trim();
+ if(now[1]!==before[1])patch.notes=now[1].trim();
+ if(!equalRow(now[2],before[2]))patch.links=now[2].map(v=>v.trim()).filter(Boolean);
+ if(!Object.keys(patch).length){state.textContent='沒有異動';return}
+ try{for(const v of patch.links||[]){
+  if(!['http:','https:'].includes(new URL(v).protocol)||v.length>2000)throw Error();
+ }}catch{state.textContent='請輸入有效的 HTTP/HTTPS 網址';return}
+ const finish=beginWrite();if(!finish)return;
+ writing=true;save.disabled=true;busy=true;applyAccess();
+ state.textContent='儲存中…';
+ let confirmed=false;
+ try{
+  const ref=doc(db,'meetings',x.id),initial=opened;
+  const next={window:guardWindow,rev:readRev(initial)+1};
+  const data={...patch,rGuard:next,updatedByDoctorId:doctorId};
+  await runTransaction(db,async tx=>{
+   if(!canSave())throw Error(conflict);
+   // Existing admin-only R6 path. Reject incompatible reads before staging an update.
+   if(staffAdmin){
+    const controlRef=doc(db,'settings','scheduleWriteControl');
+    snapshotData(await tx.get(controlRef),controlRef);
+    if(!canSave())throw Error(conflict);
+   }
+   const row=liveRow(await tx.get(ref),ref);
+   if(!canSave()||!equalRow(initial,row)||row.active!==true)throw Error(conflict);
+   tx.update(ref,{...data,updatedAt:serverTimestamp()});
+  });
+  confirmed=true;
+  if(!canSave())throw Error(conflict);
+  const actual=liveRow(await getDocFromServer(ref),ref);
+  if(!canSave()||typeof actual.updatedAt?.toDate!=='function'||
+     !equalRow({...initial,...data,updatedAt:actual.updatedAt},actual))throw Error(conflict);
+  opened=actual;
+  x.topic=actual.topic;
+  base=submitted;
+  card.dataset.dirty=String(current()!==base);
+  state.textContent=card.dataset.dirty==='true'?'已儲存送出版本，另有未儲存修改':'已成功儲存';
+ }catch{
+  locked=true;
+  state.textContent=confirmed?'已提交，未能核對目前版本。請重新載入，勿重送。':
+    '本次儲存未確認。請保留輸入，重新載入核對，勿重送。';
+ }finally{
+  try{
+   writing=false;busy=false;applyAccess();
+   save.disabled=locked||!canSave();
+  }finally{await finish()}
+ }
+};
+applyAccess()}
+ function show(){for(const [t,b] of typeButtons){b.setAttribute('aria-pressed',String(t===selectedType));}for(const [x,c] of cards)c.hidden=!!((selectedType&&x.type!==selectedType)||(filter.value&&!x.date.startsWith(filter.value))||(missing.checked&&x.topic));empty.hidden=cards.some(([x,c])=>!c.hidden);}const empty=el('p','目前沒有符合篩選條件的會議。',list);filter.onchange=missing.onchange=show;show();refreshMonthCards=()=>accessRefresh.forEach(fn=>fn());
+}
+const meetingDirty=()=>!!document.querySelector('[data-dirty="true"]');window.addEventListener('beforeunload',e=>{if(meetingDirty()){e.preventDefault();e.returnValue=''}});
+
+let doctorId=null,meetingMode=false,loadedMeetings=false;
+const legacyChiefTypes=["Video", "專題演講", "影像討論", "綜合大會", "Case & Clinical pearls"];let chiefTypes=[];let staffChief=false,meetingScope="mine";let staffAdmin=false,openMonths103=[],unsubscribeMonths=null,refreshMonthCards=()=>{};
+function stopMonths(){if(unsubscribeMonths)unsubscribeMonths();unsubscribeMonths=null;openMonths103=[];refreshMonthCards=()=>{};}
+function watchMonths(e){unsubscribeMonths=onSnapshot(doc(db,'settings','meetingMonths'),{includeMetadataChanges:true},snap=>{if(e!==epoch||!meetingMode)return;openMonths103=snap.metadata.fromCache?[]:snap.exists()?(Array.isArray(snap.data().openMonths)?snap.data().openMonths:[]):['2026-12'];refreshMonthCards()},err=>{if(e!==epoch)return;openMonths103=[];refreshMonthCards();msg('月份權限讀取失敗：'+err.message)});}
+
+function showPrefs(){stopMonths();meetingMode=false;$('panel').hidden=false;$('overview').hidden=false;$('future').hidden=true;loadedMeetings=false}
+$('prefTab').onclick=()=>{if(!authorized()||watch.sending)return;if(!meetingDirty()||confirm('放棄未儲存晨會內容？')){$('meetingEditor').replaceChildren();showPrefs()}};
+async function openMeeting(scope){if(!authorized()||watch.sending||!key||(scope==='chief'&&!staffChief)||(meetingMode&&meetingScope===scope))return;if(meetingDirty()&&!confirm('放棄未儲存晨會內容？'))return;stopMonths();meetingScope=scope;meetingMode=true;$('meetingHeading').textContent=scope==='chief'?'總醫師管理':'我的負責會議';$('panel').hidden=true;$('overview').hidden=true;$('future').hidden=false;const e=epoch,id=doctorId;$('meetingEditor').textContent='載入中…';try{if(scope==='chief'){const cp=await getDocFromServer(doc(db,'settings','chiefPermissions'));if(e!==epoch||!meetingMode||meetingScope!==scope)return;chiefTypes=cp.exists()?(Array.isArray(cp.data().allowedTypes)?cp.data().allowedTypes:[]):legacyChiefTypes;}const ds=await getDocsFromServer(collection(db,'meetings'));if(ds.metadata.fromCache!==false||ds.metadata.hasPendingWrites!==false)throw Error(conflict);if(e!==epoch||!meetingMode||meetingScope!==scope)return;meetingEditor($('meetingEditor'),ds.docs.map(d=>{const raw=liveRow(d,doc(db,'meetings',d.id));return {...raw,id:d.id,raw}}).filter(x=>x.active&&(scope==='chief'?chiefTypes.includes(x.type):x.doctorId===id)),scope==='chief',()=>authorized()&&e===epoch&&!!key&&meetingMode&&meetingScope===scope);watchMonths(e)}catch(err){if(e===epoch&&meetingScope===scope)$('meetingEditor').textContent='載入失敗：'+err.message}}
+$('meetingTab').onclick=()=>openMeeting('mine');$('chiefTab').onclick=()=>openMeeting('chief');
+function meetWindow(date,period,now=Date.now(),lead=joinConfig?.lead||'15'){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['am','pm'].includes(period))return null;const start=Date.parse(date+'T'+(period==='am'?'07:30:00':'13:00:00')+'+08:00');return {open:lead==='all'?Date.parse(date+'T00:00:00+08:00'):start-(lead==='60'?3600000:900000),end:lead==='all'?Date.parse(date+'T00:00:00+08:00')+86400000:start+1800000,start,now};}
+function meetURL(v){return typeof v==='string'&&/^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/.test(v)?v:'';}
+let meetStop=null,meetTimer=null,joinConfig=null,joinRows=[];const requestedDate=new URLSearchParams(location.search).get('meetDate');
+function stopMeetJoin(){if(meetStop)meetStop();clearInterval(meetTimer);meetStop=null;joinConfig=null;joinRows=[];$('meetJoin').hidden=true;$('meetJoinLink').hidden=true;$('meetJoinLink').removeAttribute('href');}
+function drawJoin(){const l=$('meetJoinLink');l.hidden=true;l.removeAttribute('href');const state=$('meetJoinState');if(!key)return;const row=joinRows.find(x=>{const w=meetWindow(x.date,x.period);return w&&w.now>=w.open&&w.now<w.end&&(!requestedDate||requestedDate===x.date);});if(!joinConfig?.enabled||!meetURL(joinConfig.url)){state.textContent='線上晨會未啟用或無法讀取設定';return;}if(joinConfig.lead==='always'){state.textContent='永久開放 · 不受日期及時間限制';l.href=joinConfig.url;l.hidden=false;return;}if(!row){state.textContent='目前未到線上晨會加入時段';return;}state.textContent=row.date+' · '+row.type+' · 開放加入';l.href=joinConfig.url;l.hidden=false;}
+async function startMeetJoin(e){$('meetJoin').hidden=false;$('meetJoinState').textContent='讀取線上晨會…';meetStop=onSnapshot(doc(db,'settings','meetPrivate'),{includeMetadataChanges:true},d=>{if(e!==epoch)return;joinConfig=!d.metadata.fromCache&&d.exists()?d.data():null;drawJoin();},()=>{if(e===epoch){joinConfig=null;drawJoin();}});try{const r=await fetch('./schedule.json',{cache:'no-store'});if(!r.ok)throw Error('排程讀取失敗');const d=await r.json();if(e!==epoch)return;joinRows=d.meetings.filter(x=>x.type!=='停會'&&x.doctor_id);drawJoin();meetTimer=setInterval(drawJoin,15000);}catch(err){if(e===epoch&&joinConfig?.lead!=='always')$('meetJoinState').textContent='排程讀取失敗';}}
+
+
+// Invalidate this document permanently on departure. Leave pending receipts intact.
+function retirePage(){
+ if(retired)return;
+ retired=true;epoch++;stopAccess();if(shield)shield.hidden=true;
+ const main=document.querySelector('main');
+ main.hidden=true;
+ key=null;doctorId=null;staffAdmin=false;staffChief=false;prefView=null;prefHold=null;
+ meetingMode=false;values={};priority={};baseline='';
+ try{stopMonths()}catch{}
+ try{stopMeetJoin()}catch{}
+ try{stopAuth()}catch{}
+ main.replaceChildren();
+}
+window.addEventListener('pagehide',retirePage);
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted||returning)return;
+ returning=true;
+ retirePage();
+ const note=document.createElement('p');
+ note.textContent='舊頁已關閉，請重新載入核對登入與資料。前次儲存若未確認，請勿重送。';
+ document.body.append(note);
+ location.reload();
+});
+</script></html>

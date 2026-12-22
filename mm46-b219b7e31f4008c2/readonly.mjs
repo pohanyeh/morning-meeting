@@ -1,0 +1,1 @@
+export {getFirestore,collection,doc,onSnapshot,getDocFromServer} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
