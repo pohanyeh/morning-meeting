@@ -1,14 +1,14 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com; style-src 'unsafe-inline'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com; style-src 'unsafe-inline'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://r4m-rrc23-entry-287862934096.asia-east1.run.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>土城眼科｜晨會紀錄</title><style>
-*{box-sizing:border-box}body{background:#132033;color:#f2f6fc;font:17px/1.65 system-ui;margin:0}
-main{max-width:920px;margin:auto;padding:1rem}a{color:#adddff}label,select,textarea,input{display:block;width:100%}
-label{margin:1em 0}select,textarea,button,input{padding:.65em;font:inherit;border-radius:8px;border:1px solid #8aa5c7}
-button{background:#185f97;color:white;margin:.35em}button:disabled{opacity:.6}textarea{resize:vertical}
-pre{padding:1em;background:#21334a;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
-input[type=checkbox]{display:inline;width:auto}#status{color:#ffdd91}fieldset{min-width:0;border:0;padding:0}
-</style></head><body><main><a href="./index.html">返回晨會表</a><h1>晨會紀錄</h1>
-<p id="status" role="status">正在核對登入與排程。若無法載入，請返回晨會表。</p>
-<select aria-label="選擇晨會" id="meeting" disabled><option value="">選擇場次</option></select>
-<section id="record"></section></main><script type="module" src="./mm46-b219b7e31f4008c2/manual.mjs"></script></body></html>
+*{box-sizing:border-box}body{margin:0;background:#141a27;color:#e2e8f0;font:16px system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:16px}section{background:#1d293b;border-radius:12px;padding:16px;margin:12px 0}a{color:#93c5fd}button,input,select,textarea{font:inherit;color:inherit;background:#24344a;border:1px solid #52647e;border-radius:8px;padding:10px;min-height:44px}button{cursor:pointer;background:#345c8b}button:disabled{opacity:.5}label{display:block;margin:12px 0}textarea,input,select{width:100%}textarea{min-height:90px}nav,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}li{margin:10px 0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}small{color:#b5c5db}[hidden]{display:none!important}#editor{scroll-margin-top:45px}#summary{min-height:180px}#status,#editStatus{white-space:pre-wrap}h1{font-size:26px}h2{font-size:20px}
+fieldset{min-width:0;border:0;margin:0;padding:0}
+input[type=checkbox]{width:20px;min-height:20px;vertical-align:middle;margin-right:8px}
+.attendance-row{display:grid;gap:8px;align-items:center;grid-template-columns:2fr 1fr 2fr 5em;margin:8px 0}
+#manualPanel{border:1px solid #52647e}
+#manualPanel button,#reload,#close,#auditMinutes{margin:8px 8px 0 0}
+#aiPreview p{white-space:pre-wrap;overflow-wrap:anywhere}
+#approvalErrors,.field-error{color:#ffce98}
+@media(max-width:600px){.attendance-row{grid-template-columns:3fr 2fr}}
+</style></head><body><main><h1>晨會紀錄 <small>V5.110.2</small></h1><div class="actions"><a href="./index.html" id="loginHome">晨會首頁／登入</a><a id="staffLink" style="display:none!important" href="./staff.html" hidden>醫師後台</a><a id="adminLink" style="display:none!important" href="./admin.html" hidden>管理員後台</a><button id="logout" hidden>登出</button></div><p id="status" role="status">驗證登入狀態…</p><section id="panel" hidden><label>月份<select id="month"></select></label><p id="progress"></p><ul id="meetings"></ul><button id="refresh">重新整理</button></section><div id="r34"></div>
+<template id="reviewTemplate"><section id="editor"><h2 id="heading"></h2><p id="editStatus" role="status"></p><p>請勿輸入可識別病患資料。英文摘要；中文 Q&A 及主任評語。內容須由負責人確認。</p><fieldset id="writeArea"><form id="fields"></form><div class="actions"><button id="save">儲存草稿</button><button id="approve">審核成正式紀錄</button></div></fieldset><div class="actions"><button id="reload">重新讀取草稿</button><button id="close">關閉</button></div></section></template><section id="official" hidden><h2>正式紀錄查詢</h2><label>跨月搜尋<input id="search" type="search" placeholder="日期、醫師、主題、摘要、Q&A"></label><button id="find">跨月搜尋</button><p id="count" role="status"></p><ul id="results"></ul><div id="record"></div></section></main><script type="module" src="./mm-hybrid-d2657716aee1fd5d/minutes.mjs"></script></body></html>
