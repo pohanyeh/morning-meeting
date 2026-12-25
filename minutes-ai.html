@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com; style-src 'unsafe-inline'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://r4m-rrc23-entry-287862934096.asia-east1.run.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>土城眼科｜晨會紀錄</title><style>
+*{box-sizing:border-box}body{background:#132033;color:#f2f6fc;font:17px/1.65 system-ui;margin:0}
+main{max-width:920px;margin:auto;padding:1rem}a{color:#adddff}label,select,textarea,input{display:block;width:100%}
+label{margin:1em 0}select,textarea,button,input{padding:.65em;font:inherit;border-radius:8px;border:1px solid #8aa5c7}
+button{background:#185f97;color:white;margin:.35em}button:disabled{opacity:.6}textarea{resize:vertical}
+pre{padding:1em;background:#21334a;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+input[type=checkbox]{display:inline;width:auto}#status{color:#ffdd91}fieldset{min-width:0;border:0;padding:0}
+.hybrid-nav{display:block;margin:12px 0 16px}.hybrid-nav[hidden],.hybrid-nav [hidden]{display:none!important}.hybrid-nav a,.disclosure-toggle{box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 16px;border:1px solid #4b607a;border-radius:9px;color:#e5e7eb;background:#273449;text-decoration:none;font:650 16px system-ui,sans-serif;cursor:pointer}.disclosure-toggle{width:100%;justify-content:space-between;background:#29496a;text-align:left}.disclosure-toggle .chevron{transition:transform .35s ease}.disclosure-toggle[aria-expanded=true] .chevron{transform:rotate(180deg)}.hybrid-links{display:grid;gap:6px;padding:8px 0}.hybrid-nav [aria-current=page]{background:#31577c;border-color:#60a5fa;color:white}.hybrid-nav a:focus-visible,.disclosure-toggle:focus-visible{outline:3px solid #93c5fd}.hybrid-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0!important;min-height:75px}.hybrid-header h1{font-size:clamp(20px,3vw,28px);margin:0}.hybrid-header p{margin:4px 0;font-size:13px;color:#fbbf24}.hybrid-auth{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.hybrid-auth #identity{font-size:15px;margin:0}.hybrid-auth [hidden]{display:none!important}main{max-width:1500px!important;padding:16px 22px 50px!important;margin:auto!important}@media(max-width:600px){main{padding:12px!important}.hybrid-header{align-items:flex-start}.hybrid-auth{justify-content:flex-start}.hybrid-nav a,.disclosure-toggle{font-size:15px}}@media(prefers-reduced-motion:reduce){.disclosure-toggle .chevron{transition:none}}@media print{.hybrid-header,.hybrid-nav{display:none!important}}
+
+main details>summary{box-sizing:border-box;display:block;position:relative;list-style:none;cursor:pointer;min-height:48px;padding:13px 110px 13px 14px!important;background:#29425f!important;border:1px solid #4b607a;border-radius:9px;font-weight:650;font-size:16px;line-height:1.4;overflow-wrap:anywhere;color:#e2e8f0}
+main details>summary::-webkit-details-marker{display:none}main details>summary::marker{content:''}main details>summary::after{content:'展開  ⌄'!important;position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px!important;color:#bfdbfe;float:none!important}main details[open]>summary::after{content:'收合  ⌃'!important}main details>summary:focus-visible{outline:3px solid #93c5fd}main details{margin-block:10px}main details[open]>summary{margin-bottom:8px}main input[type=checkbox],main input[type=radio]{width:20px!important;min-width:20px;min-height:20px!important;height:20px!important;padding:0!important;flex:none;vertical-align:middle;accent-color:#60a5fa}main label:has(>input[type=checkbox]),main label:has(>input[type=radio]){display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;flex-wrap:wrap;min-height:40px}main .section-toggle{min-height:48px}main .section-toggle::after{content:'  ⌄';font-size:18px}main .section-toggle[aria-expanded=true]::after{content:'  ⌃'}
+@media(max-width:600px){main details>summary{padding-right:94px!important;min-height:52px}main details>summary::after{font-size:14px!important}}
+
+#meetingEditor .meeting-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+#meetingEditor .meeting-top h3{margin:0}
+#meetingEditor .meeting-access[data-open=true]{color:#aff1d6;background:#15453e;border-radius:20px;padding:4px 11px;font-size:14px}
+#meetingEditor .content-label,#meetingEditor details.report-controls>summary{display:block;font-weight:650;font-size:17px;line-height:1.5;color:#f0f6ff;margin:17px 0 7px}
+#meetingEditor .content-label small,#meetingEditor .course-description{font-size:14px;color:#b5cde6;font-weight:400}
+#meetingEditor .content-label :is(input,textarea){display:block;width:100%;margin:6px 0 0;font:400 16px/1.5 system-ui,sans-serif}
+#meetingEditor .editor-add{display:inline-flex;justify-content:center;align-items:center;width:165px;min-height:44px;max-width:100%;margin:9px 0;background:#345b88;border:1px solid #5279a3;color:#fff;font-size:16px;font-weight:600}
+#meetingEditor .editor-add:disabled{opacity:.55}
+#meetingEditor .editor-files{border-top:1px solid #465e79;padding-bottom:8px;margin-top:9px}
+#meetingEditor .editor-files [aria-live]{font-size:14px;color:#c0d5ef;margin:0}
+#meetingEditor .editor-files .editor-add+small{display:block}
+#meetingEditor details.report-controls{padding:0;margin:7px 0;border:solid #465e79;border-width:1px 0;background:transparent;border-radius:0}
+#meetingEditor details.report-controls>summary{padding:10px 0!important;background:transparent!important;border:none;margin:0;min-height:44px}
+#meetingEditor details.report-controls>summary::after{content:'⌄'!important;position:static;margin-left:8px}
+#meetingEditor details.report-controls[open]>summary::after{content:'⌃'!important}
+#meetingEditor details.report-controls[open]{padding-bottom:10px}
+#meetingEditor .save-meeting{background:#235bd1;padding-inline:17px}
+#meetingEditor [role=status]{color:#c2d6ef;font-size:14px}
+
+
+main select{color-scheme:dark}
+@media (forced-colors:none) {
+ main select:not([multiple]):not([size]) {
+  -webkit-appearance:none;appearance:none;
+  color:#f0f6ff;background-color:#24344a;padding-inline-end:32px;
+  background-image:linear-gradient(45deg,transparent 50%,#d3e6ff 50%),linear-gradient(135deg,#d3e6ff 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size:5px 5px;background-repeat:no-repeat
+ }
+}
+
+ /* H4: one content inset inside each meeting card; labels and dividers stay flush. */
+ #meetingEditor{--meeting-inset:24px}
+ @media(max-width:600px){#meetingEditor{--meeting-inset:12px}}
+ #meetingEditor section>.meeting-top+p,
+ #meetingEditor section p.content-label~div,
+ #meetingEditor section>.editor-files>div,
+ #meetingEditor section>.report-controls>:not(summary),
+ #meetingEditor section>p[role=status]{margin-inline-start:var(--meeting-inset);min-width:0}
+ #meetingEditor section label.content-label>:is(input,textarea),
+ #meetingEditor section>label>select,
+ #meetingEditor section>div:not(.editor-files)>.editor-add{
+   margin-inline-start:var(--meeting-inset);
+   max-width:calc(100% - var(--meeting-inset));
+ }
+ #meetingEditor section>label{grid-template-columns:minmax(0,1fr)}
+
+[hidden]{display:none!important}
+#currentPageTitle{font-size:23px;border-left:5px solid #60a5fa;padding-left:12px;margin:8px 0 18px}
+.hybrid-nav .disclosure-toggle{margin:0;color:#eef6ff}
+.hybrid-nav .hybrid-links a,.hybrid-nav button{line-height:1.5}
+.hybrid-auth,.hybrid-header>*{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.hybrid-header .hybrid-auth p{color:#c4d4e9}
+.hybrid-auth button{width:auto;min-height:44px}
+#meetingEditor .meeting-top+p{color:#b8c7dc}
+#meetingEditor .meeting-access{font-size:14px;color:#ffd887;margin:0}
+#meetingEditor .save-meeting{min-height:44px;width:100%;margin-left:0}
+#meetingEditor .editor-add{margin-left:var(--meeting-inset);max-width:calc(100% - var(--meeting-inset))}
+#meetingEditor textarea{min-height:84px;resize:vertical}
+#meetingEditor section>div input[type=url]{min-width:0;flex:1}
+#meetingEditor section>.meeting-top{margin-bottom:12px}
+#meetingEditor section label.content-label{display:grid!important}
+#meetingEditor section>*{max-width:100%;overflow-wrap:anywhere}
+#meetingEditor button:disabled{cursor:not-allowed;opacity:.6}
+#meetingEditor section>.meeting-top h3{font-size:19px;line-height:1.45}
+#staffTabs,#meetingEditor nav{display:flex;flex-wrap:wrap;gap:8px}
+#staffTabs button,#meetingEditor nav button,.admin-group button{width:auto;margin:0;min-height:44px}
+.admin-group section,.admin-group>div{min-width:0;overflow-wrap:anywhere}
+.admin-group button{margin:4px 8px 4px 0}
+#panel table{display:table}
+.admin-group section{overflow-x:auto}
+#r2Menu a{width:auto}
+@media(max-width:600px){
+ .admin-group section,#meetingEditor section{padding:12px}
+ .hybrid-auth{gap:4px 10px}
+ .admin-group section input:not([type=checkbox]),#meetingEditor input,#meetingEditor textarea{font-size:16px}
+ #staffTabs button{flex:auto}
+ #meetingEditor select{max-width:100%}
+ #meetingEditor section>.meeting-top h3{font-size:18px}
+}
+@media print{#currentPageTitle,.r2Lab{display:none!important}}
+#r2Menu .hybrid-links{width:100%;min-width:0}
+#r2Menu a{max-width:100%;overflow-wrap:anywhere}
+#currentPageTitle{line-height:1.45}
+.hybrid-header .hybrid-auth>*{max-width:100%;overflow-wrap:anywhere}
+#homeAuth,#homeAuth #gisLogin,#homeAuth #gisButton,#gisLogin,#gisButton{min-width:0;max-width:100%}
+.hybrid-header .hybrid-auth #gisLogin,.hybrid-header .hybrid-auth #gisButton{overflow-x:auto}
+#meetingEditor button,.admin-group button,.admin-group input,.admin-group select{max-width:100%}
+.admin-group{margin-bottom:12px}
+.admin-group #r2Accounts p{color:#c5d6eb}
+.admin-group #meetingEditor{min-width:0}
+#panel .admin-group #meetingEditor input[type=url]{min-width:0}
+main #record pre{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .hybrid-header .hybrid-auth{width:100%}
+ .admin-group button{white-space:normal;overflow-wrap:anywhere}
+ .admin-group select,.admin-group input:not([type=checkbox]){min-width:0}
+}
+main{max-width:920px!important}#r34,.r4card,#records,#writeArea{min-width:0;overflow-wrap:anywhere}
+.r4card{margin:20px 0;padding:clamp(12px,3vw,24px);border-radius:16px;background:#1b3048;color:#eff7ff;border:1px solid #38546e}
+.r4card h2{margin-top:0;font-size:1.2rem}.r4card h3{font-size:1.04rem}
+.r4card :is(input,select,textarea,button):not([type=checkbox]),#openReview{min-height:44px;min-width:0;max-width:100%;font-size:1rem}
+.r4card :is(textarea,input,select):not([type=checkbox]){background:#fff;color:#14293c;margin-top:4px}
+.r4card textarea{min-height:100px}#summary{min-height:190px}
+.r4card input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#66d4b4}
+.r4card fieldset{padding:0;margin:0}.r4card legend{padding:0}
+.r4card .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.r4card button,#openReview{border:1px solid #6192bf;background:#145786;color:#fff;cursor:pointer;margin:6px 0;padding:10px 15px}
+.r4card #approve,.r4card #saveRecording{background:#106957;border-color:#67ccb6}
+.r4card .quiet{background:transparent}.r4card button:disabled{opacity:.58;cursor:default}
+#editStatus,#approvalErrors,.attendance-warning{color:#ffdf9f}.r4card .hint,.r4card small{color:#c3d6ea}
+.r4card .invalid-field{outline:2px solid #eb856c}.r4card .attendance-row{display:grid;gap:8px;align-items:center;grid-template-columns:1.1fr 1fr 1.25fr 5rem;margin:8px 0}
+#records article{border-top:1px solid #526f8a;padding:8px 0;margin-top:12px}
+.r4card [hidden],#r34 [hidden]{display:none!important}
+@media(max-width:620px){.r4card .attendance-row{grid-template-columns:1fr 1fr;border-top:1px solid #536b82;padding:8px 0}.r4card .actions{gap:0}.r4card .actions button{width:100%}.r4card button{margin:5px 0}}
+.r4card *{box-sizing:border-box}.r4card fieldset{min-inline-size:0;border:0}
+.r4card #attendanceBox{padding:12px 0;border-block:1px solid #38546e;margin-block:18px}
+.r4card label,.r4card legend{display:block;font-weight:600;line-height:1.55;margin:14px 0 6px}
+.r4card :is(textarea,input,select):not([type=checkbox]){display:block;width:100%;padding:10px;border:1px solid #7092a8;border-radius:8px;color-scheme:light;line-height:1.5;font-family:inherit}
+.r4card textarea{resize:vertical}.r4card button,#openReview,#records button{border-radius:9px}
+#records button{color:#eff7ff;background:#145786;min-height:44px;padding:8px 14px;border:1px solid #6192bf}
+.r4card .discussion-meta{margin-block:16px}.r4card input[readonly]{background:#e1ebf4;color:#234360}
+.r4card .actions button{font-weight:650}.r4card .actions button:disabled{cursor:wait;opacity:.65}
+.r4card :is(input,button,select,textarea):focus-visible,#records button:focus-visible,#openReview:focus-visible{outline:3px solid #f9d288;outline-offset:2px}
+@media(max-width:620px){.r4card #attendanceBox .attendance-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r4card .attendance-row select{grid-column:1 / -1}}
+[hidden]{display:none!important}body{margin:0;background:#102036;color:#eef6ff;font:16px/1.6 system-ui}
+main{max-width:800px;margin:auto;padding:16px}
+main>strong{color:#82dcd0}h1{font-size:1.45rem}
+#status{margin-left:10px}#r34{margin-top:12px}
+#manualPanel{background:#10283e;border:1px solid #42758c;padding:14px;border-radius:12px}
+#manualPanel h3,#manualPanel p{margin:0 0 10px}
+#manualPanel label{font-weight:400;display:flex;align-items:center;gap:12px}
+#manualPanel input{flex:0 0 20px;height:20px;margin:0}
+#manualPanel button,#openReview{border:0;background:#8ce8d9;color:#0a2537;padding:10px 15px;font-weight:700;cursor:pointer}
+#manualPanel button:disabled{opacity:.55;cursor:default}
+#aiStatus{padding-top:12px;color:#abe9ff}#aiPreview p{white-space:pre-wrap}
+[hidden]{display:none!important}
+@media(max-width:480px){main{padding:10px}#writeArea,#aiSources{padding:0}}
+</style></head><body><main><header class="hybrid-header"><h1>晨會紀錄 · 人工派送 AI</h1><a href="./index.html">返回晨會表</a></header>
+<p id="status" role="status">正在核對登入與排程。若無法載入，請返回晨會表。</p>
+<select aria-label="選擇晨會" id="meeting" disabled><option value="">選擇場次</option></select>
+<section id="record"></section><section id="r34" aria-label="本場草稿與核定"></section>
+<template id="reviewTemplate">
+ <article class="r4card">
+  <h2>編輯本場紀錄</h2>
+  <p id="editStatus" role="status"></p>
+  <fieldset id="writeArea">
+   <form id="fields"></form>
+   <div class="actions"><button type="button" id="save">儲存草稿</button><button type="button" id="approve">審核成正式紀錄</button></div>
+  </fieldset>
+  <button type="button" class="quiet" id="reload">重新讀取</button>
+ </article>
+</template>
+</main><script type="module" src="./r4-one-545d6e3652f50936/minutes.mjs"></script></body></html>
