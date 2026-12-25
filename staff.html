@@ -159,7 +159,7 @@ async function checkAccess(){
   if(currentAccess(w)&&seq===w.seq)cover(true,'暫時無法核對權限，請恢復連線後切回本頁。請勿重送。');
  }
 }
-import {setNavUser} from './mm-h4-6ad40e57a3080299/site-nav.js';
+import {setNavUser} from './mm-desk-08cd3990b02224a2/site-nav.js';
 const stopAuth=onAuthStateChanged(auth,async u=>{if(retired)return;setNavUser();const e=++epoch;stopAccess();cover(false);stopMeetJoin();prefHold=null;$('saveState').textContent='';$('lastSaved').textContent='';prefView=null;key=null;doctorId=null;staffAdmin=false;staffChief=false;chiefTypes=[];$('chiefTab').hidden=true;stopMonths();$('loginEmail').hidden=true;$('loginEmail').textContent='';$('identity').hidden=true;$('identity').textContent='';$('staffTabs').hidden=true;$('meetingEditor').replaceChildren();$('overview').hidden=true;$('overview').replaceChildren();$('panel').hidden=true;$('future').hidden=true;loginVisibility(u);$('logout').hidden=!u;values=Object.fromEntries(keys.map(k=>[k,0]));priority=Object.fromEntries(days.map(k=>[k,'']));if(!u){msg('請登入');return}try{let id=u.uid;let s=await getDocFromServer(doc(db,'users',id));if(e!==epoch||auth.currentUser?.uid!==u.uid)return;
  const uidDoc=s;if(s.exists()&&s.data().enabled!==true){msg('此 Google 帳號尚未取得使用權限，請聯絡管理員。');return}
  if(!s.exists()||s.data().role!=='admin'){id='invite:'+u.email.toLowerCase();s=await getDocFromServer(doc(db,'users',id))}if(e!==epoch)return;if(!s.exists()||s.data().enabled!==true||!s.data().doctorId){msg('此 Google 帳號尚未取得使用權限，請聯絡管理員。登入帳號：'+u.email);return}const pref=await getDocFromServer(doc(db,'preferences',id));if(e!==epoch)return;const local=typeof guarded.localPending==='function'?await guarded.localPending('pref'):{status:'unknown'};

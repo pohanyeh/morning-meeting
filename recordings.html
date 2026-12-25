@@ -1,22 +1,49 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex">
-<title>土城眼科晨會｜系統維護中</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>土城眼科｜錄影管理</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f6f8;color:#183044;font:1.06rem/1.8 system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:1.25rem}
-main{max-width:32rem;background:white;padding:clamp(1.3rem,6vw,2.8rem);border-radius:16px;box-shadow:0 10px 35px #1636460d;border-top:5px solid #137571}
-header{color:#126663;font-size:.95rem;font-weight:600;letter-spacing:.08em}
-h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.4;margin:1em 0 .5em}p{margin:.45em 0}footer{padding-top:1em;border-top:1px solid #dbe5eb;color:#415a6d;margin-top:1.5em}
-</style>
-</head>
-<body><main>
-<header>土城眼科晨會</header>
-<h1>系統維護中</h1>
-<p>目前暫停編輯與送出。若其他分頁還有未儲存的內容，請先保留該分頁。</p>
-<p>若剛才已送出，請在服務恢復後先確認結果，避免重複送出。</p>
-<footer>晨會請依原通知參加。</footer>
-</main></body></html>
+*{box-sizing:border-box}body{margin:0;background:#141a27;color:#e2e8f0;font:16px system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:16px}section{background:#1d293b;border-radius:12px;padding:16px;margin:12px 0;min-width:0}a{color:#93c5fd}button,input,select{font:inherit;color:inherit;background:#24344a;border:1px solid #52647e;border-radius:8px;padding:10px;min-height:44px;max-width:100%}button{cursor:pointer;background:#345c8b}button:disabled{opacity:.5;cursor:default}label{display:block;margin:10px 0}input,select{width:100%}input[type=checkbox]{width:auto;min-height:0;accent-color:#3b82f6;vertical-align:middle}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}.actions,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.controls label{display:flex;gap:8px;align-items:center;margin:4px 0}.controls select{width:auto}.controls .grow{flex:1 1 240px}.controls .grow input{flex:1;min-width:0}p,small,li{overflow-wrap:anywhere}small,.muted{color:#b5c5db}[hidden]{display:none!important}h1{font-size:26px}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:0}.status{white-space:pre-wrap;overflow-wrap:anywhere}.warning{color:#fcd34d}.success{color:#86efac}.file-row{border-top:1px solid #52647e;padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.file-row:first-child{border-top:0}.file-row .actions{justify-content:flex-end}.file-title{overflow-wrap:anywhere;line-height:1.6}.file-row small{display:block;line-height:1.65}.meeting-card{padding:14px 0;border-bottom:1px solid #52647e}.meeting-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.meeting-card:last-child{border-bottom:0}.meeting-card .file-row{margin:8px 0 0;padding-left:12px;border-left:2px solid #52647e}.meeting-head strong{line-height:1.6}.meeting-head .actions{justify-content:flex-end}.details{border:1px solid #52647e;border-radius:8px;padding:0 12px;margin-top:12px}summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:650}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}.form-grid .wide{grid-column:1/-1}#playerFrame{width:100%;height:min(68vh,650px);border:0;background:#000;border-radius:6px}#editPanel,#playerPanel{scroll-margin-top:16px}.inline-link{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;text-decoration:underline;text-underline-offset:3px}.counts{margin:12px 0;line-height:1.7}.file-row .actions button{font-size:14px;padding:8px}.file-row .actions a{font-size:14px}.check{line-height:1.6}@media(max-width:780px){.file-row{grid-template-columns:1fr}.file-row .actions{justify-content:flex-start}.form-grid{grid-template-columns:1fr}.controls .grow{flex-basis:100%}.meeting-card .file-row{padding-left:8px}.controls{align-items:stretch}}@media print{.actions,.controls,#editPanel,#playerPanel,#manageSettings{display:none!important}}
+.file-row details{min-width:100px}.file-row details summary{padding:8px;min-height:40px}.file-row .record-extra>.actions{justify-content:flex-start}#discoveryPanel{background:#162235;padding:12px}#scanOptions .check{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:8px;min-height:32px;margin:12px 0}
+#scanOptions .check input{margin:3px 0 0}
+#scanPanel{margin-top:14px;padding-top:14px;border-top:1px solid #405775}#diagnostics{white-space:pre-wrap;overflow-wrap:anywhere}#pendingPanel summary{padding:4px 0;min-height:35px}#discoveryRows p{margin:8px 0}#pendingRows .file-row{border-bottom:1px solid #52647e} a:link,a:visited{color:#93c5fd}
+
+#records .meeting-card{border:1px solid #405775;border-radius:12px;margin:12px 0;padding:16px;background:#1c2b40}
+#records .meeting-head strong{min-width:0;overflow-wrap:anywhere}
+#records .meeting-card .file-row,#pendingRows .file-row{border:0;padding:8px 0 0;grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+#records .meeting-card .file-row+.file-row{border-top:1px solid #39506a;padding-top:14px}
+html{scrollbar-gutter:stable}
+.file-row>.record-extra{grid-column:1/-1;min-width:0;contain:inline-size}
+.file-row .actions{min-width:0}
+main .file-row details.record-more{padding:0!important;min-width:0;max-width:100%;margin:0}
+main .file-row details.record-more>summary{display:flex;margin:0!important;align-items:center;min-height:44px;font-size:14px;background:#2b4461!important;padding:8px 12px!important;white-space:nowrap}
+main .file-row details.record-more>summary::after{content:none!important}
+main .file-row details.record-more[open]>summary{background:#405f84!important}
+.record-detail{background:#142338;padding:10px 12px;border-radius:8px;text-align:left;overflow-wrap:anywhere}
+.record-detail+.actions,.record-group-actions{margin-top:10px}
+.file-row .actions .remove-index{color:#ffcdcd;border-color:#a85b65;background:#512e40}
+.record-ai{color:#c5e3ff;background:#253d5c;text-decoration:none;border-radius:8px;border:1px solid #56769d}
+@media(max-width:890px){
+ #records .meeting-card .file-row,#pendingRows .file-row{grid-template-columns:minmax(0,1fr)}
+ .file-row>.actions{justify-content:flex-start;gap:6px}
+ #records .meeting-card{padding:12px}
+ .file-row .actions a{padding:6px}
+}
+</style></head><body><main>
+<h1>錄影管理</h1><p>V5.120.6</p><div class="actions"><a id="loginHome" href="./index.html">晨會首頁／登入</a><span id="identity"></span><button id="logout" hidden>登出</button></div>
+<p id="status" class="status" role="status" aria-live="polite">驗證登入狀態…</p>
+<section id="controlsPanel" hidden>
+<h2>錄影管理</h2><div class="controls"><label>月份<select id="month"></select></label><label>篩選<select id="filter"><option value="all">全部</option><option value="linked">已有錄影</option><option value="missing">尚無錄影</option><option value="pending">待配對／待確認</option></select></label><label class="grow">搜尋<input id="search" type="search" placeholder="日期、會議類型、醫師、檔名"></label></div>
+<p id="counts" class="counts"></p>
+<div class="actions" id="managementButtons" hidden><button id="add" hidden>人工補登</button><a id="driveFolder" class="inline-link" target="_blank" rel="noopener noreferrer" hidden>開啟 Drive 資料夾上傳／選取</a></div>
+<div class="actions"><button id="reloadRegistry" type="button">重新讀取</button><button id="checkRegistry" type="button" hidden>只查原結果</button></div>
+<div id="scanPanel" hidden><button id="scan" type="button">查找本月 Meet 錄影</button>
+<p class="muted">公用帳號手動預覽，僅查詢 Meet 資訊，不讀取影片。勾選後一次補登為待確認連結。</p>
+<section id="discoveryPanel" hidden><h3>錄影預覽</h3><div id="discoveryRows"></div><div class="actions">
+<button id="importScanned" type="button">補登勾選的錄影</button><button id="closeDiscovery" type="button">收合預覽</button></div></section></div>
+<p class="muted">清單僅列有名冊的適用場次。人工補登只記錄 Drive 連結，不會更動原檔、分享權限或啟動 AI。</p>
+</section>
+<section id="listPanel" hidden><h2>錄影清單</h2><div id="records"></div></section>
+<section id="editPanel" hidden><h2 id="editTitle">人工補登錄影</h2><form id="recordForm"><div class="form-grid"><label class="wide">Google Drive 影片連結／File ID<input id="file" required placeholder="https://drive.google.com/file/d/…/view" autocomplete="off" maxlength="500"></label><label class="wide">配對晨會<select id="meeting" required></select></label><label>原始檔名<input id="original" maxlength="240" placeholder="選填，例如 recording.mp4" autocomplete="off"></label><label id="sizeLabel">檔案大小（MB，選填）<input id="size" type="number" min="0" step="any" placeholder="未知可留空"></label></div>
+<p class="muted">錄影須使用無病患識別資訊的教學資料。Google Drive 的一般存取應設定為「限制」，僅對白名單醫師及公用帳號逐一授權；網站登入權限不等於 Drive 檔案權限。不要設為知道連結的任何人。</p>
+<p id="editHint" class="muted"></p><label class="check"><input id="sharedConfirmed" type="checkbox"> 我已在 Google Drive 確認一般存取為「限制」，且只有現行白名單醫師及公用帳號獲得適當權限（不能只確認網站白名單）。</label><label class="check"><input id="keepForever" type="checkbox"> 標記永久保留（不變更 Drive 保存設定）</label><p class="muted">未勾選分享權限確認時，先保存為待確認，不會出現在全科錄影清單。請勿使用公開分享連結。</p><div class="actions"><button id="saveRecording" type="submit">儲存錄影資料</button><button id="closeEdit" type="button">取消</button></div></form></section>
+<section id="playerPanel" hidden><div class="meeting-head"><h2 id="playerTitle"></h2><button id="closePlayer">關閉播放</button></div><div class="actions"><a id="openDrive" class="inline-link" target="_blank" rel="noopener noreferrer">在 Google Drive 播放</a><a id="downloadDrive" class="inline-link" target="_blank" rel="noopener noreferrer">下載錄影</a></div><p class="muted">若內嵌播放器被瀏覽器阻擋，請在 Google Drive 開啟，並使用獲授權的 Google 帳號。網站不代理影片或繞過 Drive 權限。</p><iframe id="playerFrame" title="Google Drive 錄影播放" referrerpolicy="no-referrer" allow="autoplay; fullscreen" allowfullscreen></iframe></section>
+</main><script type="module" src="./mm-desk-08cd3990b02224a2/recordings.mjs"></script></body></html>

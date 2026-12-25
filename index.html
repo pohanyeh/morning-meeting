@@ -70,7 +70,7 @@ section[aria-label="每月晨會表"]>h2{font-size:23px;line-height:25.5px}
 <div class="stats"><section><h2>本月各會議數量</h2><label>月份 <select id="typeMonth"></select></label><div class="scroll"><table><thead><tr><th>會議種類</th><th class="number">場次</th><th>負責醫師</th></tr></thead><tbody id="typeBody"></tbody></table></div><p class="summary" id="typeSummary"></p></section><section><h2>本月各醫師場次</h2><label>月份 <select id="doctorMonth"></select></label><div class="scroll"><table><thead><tr><th>醫師姓名</th><th class="number">全部場次</th><th class="number">平均分配計數</th></tr></thead><tbody id="doctorBody"></tbody></table></div><p class="summary">平均分配計數不含科事務會議及 RRC 會議。</p></section></div></div></div></main><div id="printSheet" aria-hidden="true"></div>
 <script type="module">
 import {decode,reconcile,pinned} from './mm46-b219b7e31f4008c2/reconcile.mjs';
-import {setNavUser,getSharedMonth,setSharedMonth} from './mm-h4-6ad40e57a3080299/site-nav.js';
+import {setNavUser,getSharedMonth,setSharedMonth} from './mm-desk-08cd3990b02224a2/site-nav.js';
 function showRoutes(p){
  setNavUser(p?.valid()?p:null,p?.admin===true);
 
