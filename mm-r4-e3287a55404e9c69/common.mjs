@@ -1,0 +1,33 @@
+const rules={
+ pdfUnavailable:'PDF 來源尚未接通，請先用人工編輯',missing:'尚無配對錄影，請先新增或確認配對',share:'尚未確認 Drive 分享',owner:'此來源尚未獲授權',
+ closed:'人工送件尚未開放',hold:'保留原狀，不開放重新送件',locked:'已有任務，請查原結果，勿重送',
+ written:'已有草稿或核定版本，請開啟原紀錄',budget:'剩餘額度不足',revoked:'來源核准已撤銷、異動或逾時',
+ readonly:'目前帳號或月份未開放編輯',changed:'場次或來源版本待確認',check:'需核對來源與權限',
+ future:'場次尚未結束',result:'讀取同一任務的稿件',task:'已有任務，只查原結果'
+};
+export const resumed=z=>['task','result'].includes(z?.reason);
+export function reason(m,z){
+ if(m.date==='2026-12-22')return '原任務待核對，請勿重送';
+ if(m.date==='2026-12-23')return '保留既有核定紀錄';
+ if(m.date==='2026-12-24')return '無錄影，可人工編輯並附簡報';
+ if(m.date==='2026-12-10')return '保留原場次，不重新送件';
+ return rules[z?.reason]||'目前未取得人工送件資格';
+}
+export const label=z=>resumed(z)?z.reason==='result'?'開啟 AI 稿件':'查看撰寫進度':'AI 撰寫晨會紀錄';
+// A link is a hint. Discard the query before the unmodified exact-address and identity checks.
+export function takeRoute(page){
+ const url=new URL(location.href);
+ if(!url.search)return {};
+ const q=url.searchParams,k=[...q.keys()];
+ const invalid={invalid:true};
+ const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x);
+ const single=x=>k.length===1&&id(q.get(x));
+ if(url.hash||url.pathname.split('/').pop()!==page+'.html')return invalid;
+ history.replaceState(null,'',url.pathname);
+ if(page==='recordings')return single('meeting')?{mid:q.get('meeting')}:invalid;
+ if(single('record'))return {mid:q.get('record'),mode:'record'};
+ if(single('aiMeeting')||(k.length===2&&id(q.get('aiMeeting'))&&/^[A-Za-z0-9_-]{10,128}$/.test(q.get('aiFile')||''))){
+   return {mid:q.get('aiMeeting'),mode:'ai',file:q.get('aiFile')||''};
+ }
+ return invalid;
+}

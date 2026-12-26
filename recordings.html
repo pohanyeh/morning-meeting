@@ -28,22 +28,25 @@ main .file-row details.record-more[open]>summary{background:#405f84!important}
  .file-row .actions a{padding:6px}
 }
 </style></head><body><main>
-<h1>錄影管理</h1><p>V5.120.6</p><div class="actions"><a id="loginHome" href="./index.html">晨會首頁／登入</a><span id="identity"></span><button id="logout" hidden>登出</button></div>
+<h1>錄影管理</h1><p>V5.120.6 · R4</p><div class="actions"><a id="loginHome" href="./index.html">晨會首頁／登入</a><span id="identity"></span><button id="logout" hidden>登出</button></div>
 <p id="status" class="status" role="status" aria-live="polite">驗證登入狀態…</p>
 <section id="controlsPanel" hidden>
-<h2>錄影管理</h2><div class="controls"><label>月份<select id="month"></select></label><label>篩選<select id="filter"><option value="all">全部</option><option value="linked">已有錄影</option><option value="missing">尚無錄影</option><option value="pending">待配對／待確認</option></select></label><label class="grow">搜尋<input id="search" type="search" placeholder="日期、會議類型、醫師、檔名"></label></div>
+<h2>錄影管理</h2><div class="controls"><label>月份<select id="month"></select></label><label>篩選<select id="filter"><option value="all">全部</option><option value="linked">已有錄影</option><option value="missing">尚無錄影</option><option value="pending">待配對／待確認</option><option value="due">待清理（全部月份）</option></select></label><label class="grow">搜尋<input id="search" type="search" placeholder="日期、會議類型、醫師、檔名"></label></div>
 <p id="counts" class="counts"></p>
 <div class="actions" id="managementButtons" hidden><button id="add" hidden>人工補登</button><a id="driveFolder" class="inline-link" target="_blank" rel="noopener noreferrer" hidden>開啟 Drive 資料夾上傳／選取</a></div>
 <div class="actions"><button id="reloadRegistry" type="button">重新讀取</button><button id="checkRegistry" type="button" hidden>只查原結果</button></div>
-<div id="scanPanel" hidden><button id="scan" type="button">查找本月 Meet 錄影</button>
-<p class="muted">公用帳號手動預覽，僅查詢 Meet 資訊，不讀取影片。勾選後一次補登為待確認連結。</p>
-<section id="discoveryPanel" hidden><h3>錄影預覽</h3><div id="discoveryRows"></div><div class="actions">
-<button id="importScanned" type="button">補登勾選的錄影</button><button id="closeDiscovery" type="button">收合預覽</button></div></section></div>
-<p class="muted">清單僅列有名冊的適用場次。人工補登只記錄 Drive 連結，不會更動原檔、分享權限或啟動 AI。</p>
+<div id="scanPanel" hidden>
+<button id="scan" hidden>偵測新錄影</button>
+<div id="scanOptions" hidden><label class="check"><input type="checkbox" id="scanPreview" checked disabled> 僅偵測、不寫入 Firestore（預設，預覽後可匯入）</label><label class="check"><input type="checkbox" id="scanDrive"> 同時讀取原始 Drive 檔名、大小與權限摘要</label><p class="muted">匯入只建立待確認索引，不改動 Drive 檔案或權限。</p></div>
+<section id="discoveryPanel" hidden><h3>偵測結果預覽</h3><div id="discoveryRows"></div><div class="actions"><button id="importScanned" hidden>匯入新錄影</button><button id="closeDiscovery">收合預覽</button></div></section>
+<details class="details" id="diagnosticsPanel" hidden><summary>API 偵測診斷</summary><pre id="diagnostics" class="status"></pre></details>
+</div>
+<details class="details" id="manageSettings" hidden><summary>錄影保存及人工上傳設定（管理員）</summary><div class="form-grid"><label>預設保存期限<select id="retention"><option value="0">永久</option><option value="6">6 個月</option><option value="12">1 年</option><option value="24">2 年</option><option value="36">3 年</option><option value="60">5 年</option></select></label><label>人工上傳大小設定<select id="uploadLimit"><option value="500">500 MB</option><option value="1024">1 GB</option><option value="2048">2 GB</option><option value="5120">5 GB</option></select></label><label class="wide">指定 Google Drive 錄影資料夾（限制存取）<input id="folder" placeholder="貼上 Google Drive 資料夾連結或 ID" autocomplete="off"></label></div><p class="muted">保存期限只產生待清理提示，不會自動刪除。此版人工上傳由 Drive 網頁執行，大小設定為補登時已知檔案大小檢核，不能限制 Drive 本身的上傳。</p><button id="savePolicy" type="button">儲存設定</button><div id="archived" class="actions"></div></details>
 </section>
+<section id="pendingPanel" hidden><details open id="pendingDetails"><summary id="pendingTitle">待處理錄影</summary><div id="pendingRows"></div></details></section>
 <section id="listPanel" hidden><h2>錄影清單</h2><div id="records"></div></section>
 <section id="editPanel" hidden><h2 id="editTitle">人工補登錄影</h2><form id="recordForm"><div class="form-grid"><label class="wide">Google Drive 影片連結／File ID<input id="file" required placeholder="https://drive.google.com/file/d/…/view" autocomplete="off" maxlength="500"></label><label class="wide">配對晨會<select id="meeting" required></select></label><label>原始檔名<input id="original" maxlength="240" placeholder="選填，例如 recording.mp4" autocomplete="off"></label><label id="sizeLabel">檔案大小（MB，選填）<input id="size" type="number" min="0" step="any" placeholder="未知可留空"></label></div>
 <p class="muted">錄影須使用無病患識別資訊的教學資料。Google Drive 的一般存取應設定為「限制」，僅對白名單醫師及公用帳號逐一授權；網站登入權限不等於 Drive 檔案權限。不要設為知道連結的任何人。</p>
-<p id="editHint" class="muted"></p><label class="check"><input id="sharedConfirmed" type="checkbox"> 我已在 Google Drive 確認一般存取為「限制」，且只有現行白名單醫師及公用帳號獲得適當權限（不能只確認網站白名單）。</label><label class="check"><input id="keepForever" type="checkbox"> 標記永久保留（不變更 Drive 保存設定）</label><p class="muted">未勾選分享權限確認時，先保存為待確認，不會出現在全科錄影清單。請勿使用公開分享連結。</p><div class="actions"><button id="saveRecording" type="submit">儲存錄影資料</button><button id="closeEdit" type="button">取消</button></div></form></section>
+<p id="editHint" class="muted"></p><label class="check"><input id="sharedConfirmed" type="checkbox"> 我已在 Google Drive 確認一般存取為「限制」，且只有現行白名單醫師及公用帳號獲得適當權限（不能只確認網站白名單）。</label><label class="check"><input id="keepForever" type="checkbox"> 此錄影永久保留（不受一般保存期限影響）</label><p class="muted">未勾選分享權限確認時，先保存為待確認，不會出現在全科錄影清單。請勿使用公開分享連結。</p><div class="actions"><fieldset id="bgConsentPanel" hidden><legend>背景 AI</legend><label><input type="checkbox" id="bgConsent"> 分享確認後前往本場 AI 撰寫</label><p>儲存不會派送。核准並開始撰寫前會再次確認。</p><div id="bgOtherFiles"></div></fieldset><button id="saveRecording" type="submit">儲存錄影資料</button><button id="closeEdit" type="button">取消</button></div></form></section>
 <section id="playerPanel" hidden><div class="meeting-head"><h2 id="playerTitle"></h2><button id="closePlayer">關閉播放</button></div><div class="actions"><a id="openDrive" class="inline-link" target="_blank" rel="noopener noreferrer">在 Google Drive 播放</a><a id="downloadDrive" class="inline-link" target="_blank" rel="noopener noreferrer">下載錄影</a></div><p class="muted">若內嵌播放器被瀏覽器阻擋，請在 Google Drive 開啟，並使用獲授權的 Google 帳號。網站不代理影片或繞過 Drive 權限。</p><iframe id="playerFrame" title="Google Drive 錄影播放" referrerpolicy="no-referrer" allow="autoplay; fullscreen" allowfullscreen></iframe></section>
-</main><script type="module" src="./mm-desk-08cd3990b02224a2/recordings.mjs"></script></body></html>
+</main><script type="module" src="./mm-r4-e3287a55404e9c69/recordings.mjs"></script></body></html>
