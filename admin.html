@@ -171,7 +171,7 @@ const archive=block();archive.id='archiveAdmin';archive.innerHTML=`<h2>自動歸
 }
 })();
 import {management as r4Management} from './mm-r4-414ffba6e63f5eae/manage-client.mjs';
-import {DEFAULT_PROMPT as r4Default,ADMIN_PROMPT as r4Administrative,validatePrompt as r4Validate,TYPES as r4Types} from './mm-r4-4442ac2479a80693/prompt-defaults.mjs';
+import {DEFAULT_PROMPT as r4Default,ADMIN_PROMPT as r4Administrative,validatePrompt as r4Validate,TYPES as r4Types} from './mm-r4-c8bd031b9eb8b51c/prompt-defaults.mjs';
 import {presentationCall as r4Presentation} from './mm-r4-e3287a55404e9c69/presentation-client.mjs';
 import {displayType as r4Display} from './mm-r4-e3287a55404e9c69/report.mjs';
 const r4AdminUI=(()=>{
@@ -262,7 +262,7 @@ firstGroup.addEventListener('toggle',()=>{if(firstGroup.open)loadFirstConfig()})
 const promptKey=()=>promptCategory==='administrative'?'aiPromptAdmin':'aiPrompt';
 
 const promptDefault=()=>promptCategory==='administrative'?ADMIN_PROMPT:DEFAULT_PROMPT;
-const categoryLabel=document.createElement('label');categoryLabel.textContent='Prompt 分類';const categorySelect=document.createElement('select');categorySelect.id='promptCategory';categorySelect.add(new Option('學術會議（7 種）','academic'));categorySelect.add(new Option('行政會議（科事務會議、RRC 會議）','administrative'));categoryLabel.append(categorySelect);$('promptVersion').before(categoryLabel);
+const categoryLabel=document.createElement('label');categoryLabel.textContent='Prompt 分類';const categorySelect=document.createElement('select');categorySelect.id='promptCategory';categorySelect.add(new Option('學術會議（7 種）','academic'));categorySelect.add(new Option('行政會議（科事務會議、RRC 會議）','administrative'));categoryLabel.append(categorySelect);$('promptVersion').before(categoryLabel);const bodyRule=document.createElement('small');bodyRule.textContent='首稿與重寫只輸出紀錄正文，字數僅供內部參考，請勿加入整理註解或字數標記。';categoryLabel.after(bodyRule);
 const promptFields=new Map();for(const t of PROMPT_TYPES){const l=document.createElement('label');l.textContent=t;const f=document.createElement('textarea');f.maxLength=1500;l.append(f);$('promptTypes').append(l);promptFields.set(t,f);}
 function promptLayout(){const administrative=promptCategory==='administrative';$('promptQA').parentElement.firstChild.textContent=administrative?'實際 Q&A（無則不適用）':'教學 Q&A（固定兩題）風格';$('promptTypes').previousElementSibling.textContent=administrative?'兩種行政晨會類型提示':'七種學術晨會類型提示';for(const [t,f] of promptFields)f.parentElement.hidden=administrative!==['科事務會議','RRC會議'].includes(t);for(const id of ['promptMin','promptMax'])$(id).closest('label').hidden=administrative;}
 function populatePrompt(p){$('promptMin').value=p.minWords;$('promptMax').value=p.maxWords;$('promptQA').value=p.qaStyle;$('promptComment').value=p.commentStyle;$('promptBase').value=p.base;for(const [t,f] of promptFields)f.value=p.types[t]||'';promptLayout();}
