@@ -83,7 +83,7 @@ function accountsOpen(e) {
 function setAccountState(){
  const edit=accountsOpen(epoch)&&!accountBusy;
  $('accountFields').disabled=!edit;
- $('accountState').textContent=accountBusy?'核對帳號與醫師目錄中…':!edit?'目前僅供查閱，帳號與名冊寫入尚未開放。':'可管理醫師與總醫師白名單。管理員及公用帳號保留原權限。';
+ $('accountState').textContent=accountBusy?'核對帳號與醫師目錄中…':!edit?'目前僅供查閱，帳號與名冊寫入尚未開放。':'管理副信箱前請向本人核實。停用或更換醫師代號時一併停用副信箱。';
  for(const n of $('rows').querySelectorAll('button'))n.disabled=!edit||n.dataset.reserved==='true';
 }
 function pauseAccounts(){
@@ -136,9 +136,73 @@ async function newInvites(fresh,e,uid){
   throw Error('已核對 '+done+' 筆。其餘未確認，請重新整理帳號，勿重送。')
  }
 }
+import {SHARED_EMAIL as reservedAddress} from './mm46-b219b7e31f4008c2/recordings-model.mjs';
+import {email as checkMail} from './mm46-b219b7e31f4008c2/doctor-accounts.mjs';
+function control(r,b,td){
+ const primary=r.id==='invite:'+r.email;
+ const shared=primary&&r.email===reservedAddress;
+ if(r.email===reservedAddress){
+  b.dataset.reserved=String(!shared||(r.doctorId??'')!==''||!(r.role==='shared'||r.role==='doctor'&&r.enabled===false));
+  b.textContent=b.dataset.reserved==='true'?'公用身分待核對':r.enabled?'停用公用帳號':'啟用公用帳號';
+  b.onclick=()=>{if(b.dataset.reserved==='false')void manageLogin(r,true)};
+ }else if(primary&&r.role==='doctor'){
+  const extra=document.createElement('button');extra.textContent='管理副信箱';extra.type='button';
+  extra.onclick=()=>void manageLogin(r,false);td.append(extra);
+ }
+}
+async function manageLogin(r,shared){
+ if(!accountsOpen(epoch)||accountBusy||!records.includes(r))return;
+ const e=epoch,uid=auth.currentUser.uid,user=doc(db,'users',r.id);
+ const same=data=>data&&['name','email','doctorId','role','enabled'].every(k=>r[k]===data[k]);
+ const guard=()=>accountGuard(e,uid);
+ const get=async ref=>{
+   const x=await getDocFromServer(ref);guard();
+   if(x.metadata.fromCache||x.metadata.hasPendingWrites||ref.path!==x.ref.path)throw Error(conflict);
+   return x.data();
+ };
+ let sent=false;
+ accountBusy=true;setAccountState();
+ try{
+  if(shared){
+   if(!confirm((r.enabled?'停用':'啟用')+'既有公用帳號 '+r.email+'？不分配醫師代號，沿用現有公用權限。'))return;
+   const fields={role:'shared',doctorId:'',enabled:!r.enabled,updatedAt:serverTimestamp()};
+   guard();sent=true;
+   await runTransaction(db,async tx=>{
+    const live=(await tx.get(user)).data();guard();
+    if(!same(live)||live.email!==reservedAddress)throw Error(conflict);
+    tx.update(user,fields);
+   },{maxAttempts:1});
+   await readAccount(user,{...fields,email:r.email},e,uid);
+  }else{
+   const slot=doc(db,'doctorLinks',r.id),old=await get(slot);
+   const input=old?.secondary??prompt('請輸入已向本人核實的第二個 Google 信箱。僅供查閱，不新增醫師。');
+   if(!input)return;
+   const mail=checkMail(input);
+   if(mail===reservedAddress||mail===r.email||records.some(x=>x.email?.toLowerCase()===mail))throw Error('此信箱已另有身分');
+   const link=doc(db,'loginLinks',mail),existing=await get(link);
+   if(old?(old.secondary!==mail||existing?.primaryId!==r.id||typeof existing.enabled!=='boolean'):!!existing)throw Error(conflict);
+   const enabled=!existing?.enabled;
+   if(enabled&&(!r.enabled||!/^[A-H]$/.test(r.doctorId)))throw Error('請先確認主帳號及醫師代號');
+   if(!confirm(r.name+'（'+r.email+'）'+(enabled?'已本人核實兩信箱屬同一位醫師，啟用唯讀副信箱 ':'停用副信箱 ')+mail+'？'))return;
+   guard();sent=true;
+   await runTransaction(db,async tx=>{
+    const [person,pair,login]=await Promise.all([user,slot,link].map(ref=>tx.get(ref)));
+    guard();
+    if(!same(person.data())||pair.data()?.secondary!==old?.secondary||login.data()?.primaryId!==existing?.primaryId||
+       login.data()?.enabled!==existing?.enabled||pair.exists()!==!!old||login.exists()!==!!existing)throw Error(conflict);
+    if(!old){tx.set(slot,{secondary:mail});tx.set(link,{primaryId:r.id,enabled:true,scope:'approved-only'})}
+    else tx.update(link,enabled?{enabled,scope:'approved-only'}:{enabled});
+   },{maxAttempts:1});
+   const [a,p,l]=await Promise.all([user,slot,link].map(get));
+   if(!same(a)||p?.secondary!==mail||l?.primaryId!==r.id||l?.enabled!==enabled||enabled&&l.scope!=='approved-only')throw Error(conflict);
+  }
+  guard();reset();await load();guard();msg('帳號異動已回讀。');
+ }catch(error){if(e===epoch){if(sent){pauseAccounts();msg('帳號異動待核對，請重新載入，勿重送。')}else fail(error)}}
+ finally{if(e===epoch){accountBusy=false;setAccountState()}}
+}
 function roleFields(){const shared=$('role').value==='shared';if(shared)$('doctor').value='';$('doctor').disabled=shared;} $('role').onchange=roleFields;
 function reset(){editing=null;$('form').reset();$('email').disabled=false;$('role').disabled=false;$('enabled').disabled=false;roleFields();}
-function render(){ $('rows').replaceChildren();for(const r of records){const tr=document.createElement('tr');for(const v of [r.name,r.email,r.role==='shared'?'不適用':r.doctorId||'未定',r.role==='shared'?'公用帳號':r.role==='admin'?'管理員':r.role==='chief'?'總醫師':'主治醫師',r.enabled?'啟用':'停用']){const td=document.createElement('td');td.textContent=v||'';tr.append(td)}const td=document.createElement('td'),b=document.createElement('button');b.textContent='編輯';b.dataset.reserved=String(!['doctor','chief'].includes(r.role)||r.id!=='invite:'+r.email);b.onclick=()=>{if(!accountsOpen(epoch)||accountBusy||b.dataset.reserved==='true')return;editing=r;$('name').value=r.name||'';$('email').value=r.email||'';$('email').disabled=true;$('doctor').value=r.doctorId||'';$('enabled').value=String(r.enabled===true);$('enabled').disabled=r.role==='admin';$('role').value=r.role==='shared'?'shared':r.role==='chief'?'chief':'doctor';roleFields();$('role').disabled=r.role==='admin';$('name').focus()};td.append(b);tr.append(td);$('rows').append(tr)}}
+function render(){ $('rows').replaceChildren();for(const r of records){const tr=document.createElement('tr');for(const v of [r.name,r.email,r.email===reservedAddress?'不適用':r.doctorId||'未定',r.email===reservedAddress?'公用帳號':r.role==='admin'?'管理員':r.role==='chief'?'總醫師':'主治醫師',r.enabled?'啟用':'停用']){const td=document.createElement('td');td.textContent=v||'';tr.append(td)}const td=document.createElement('td'),b=document.createElement('button');b.textContent='編輯';b.dataset.reserved=String(!['doctor','chief'].includes(r.role)||r.id!=='invite:'+r.email);b.onclick=()=>{if(!accountsOpen(epoch)||accountBusy||b.dataset.reserved==='true')return;editing=r;$('name').value=r.name||'';$('email').value=r.email||'';$('email').disabled=true;$('doctor').value=r.doctorId||'';$('enabled').value=String(r.enabled===true);$('enabled').disabled=r.role==='admin';$('role').value=r.role==='shared'?'shared':r.role==='chief'?'chief':'doctor';roleFields();$('role').disabled=r.role==='admin';$('name').focus()};td.append(b);control(r,b,td);tr.append(td);$('rows').append(tr)}}
 $('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);$('logout').onclick=()=>{if(!meetingDirty()||confirm('尚未儲存，確定登出？'))signOut(auth).catch(fail)};$('reload').onclick=()=>load().catch(fail);$('cancel').onclick=()=>{reset();$('enabled').disabled=false};
 import {setNavUser} from './mm-r4-e12b5626c7727e35/site-nav.js';
 (()=>{const p=document.getElementById('panel'), sections=[...p.children], nav=sections[0], [meet,months,chief,white,users,prefs,meeting,ai,prompt]=sections.slice(1);const groups=[];
@@ -395,7 +459,7 @@ async function saveAccount(prior,id,fields,e){
   if(!uid||!accountsOpen(e)||auth.currentUser?.uid!==uid)throw Error('登入已變更，請重新整理帳號');
  };
  assertSession();
- const userRef=doc(db,'users',id);
+ const userRef=doc(db,'users',id);let revoked;
  await runTransaction(db,async tx=>{
   assertSession();
   const found=await tx.get(userRef),old=found.data();
@@ -405,11 +469,15 @@ async function saveAccount(prior,id,fields,e){
   }else if(found.exists())throw Error('Email 已存在');
   const next={...old,...fields},from=directoryId(old),to=directoryId(next);
   const prev=from&&from!==to?await tx.get(doc(db,'directory',from)):null;
+  const paired=old?.role==='doctor'&&from&&from!==to?(await tx.get(doc(db,'doctorLinks',id))).data():null;
+  const secondary=paired&&doc(db,'loginLinks',paired.secondary),second=secondary&&(await tx.get(secondary)).data();
+  if(paired&&(second?.primaryId!==id||typeof second.enabled!=='boolean'))throw Error('請先核對副信箱');
   const dest=to?await tx.get(doc(db,'directory',to)):null;
   assertSession();
   if(dest?.exists()&&dest.data().refId!==id)throw Error('醫師代號已由其他目錄項目使用，請先核對');
   if(prev?.exists()&&prev.data().refId!==id)throw Error('原醫師代號與目錄不符，請先核對');
   if(!['doctor','chief'].includes(next.role)||id!=='invite:'+next.email)throw Error('保留帳號不可變更');if(prior)tx.update(userRef,fields);else tx.set(userRef,fields);
+  if(secondary&&second.enabled){revoked=secondary;tx.update(secondary,{enabled:false})}
   if(prev?.exists())tx.delete(doc(db,'directory',from));
   if(to){
    const entry={name:next.name,doctorId:to,enabled:true,refId:id};
@@ -418,6 +486,10 @@ async function saveAccount(prior,id,fields,e){
   }
  },{maxAttempts:1});
  await readAccount(userRef,{...fields,email:prior?.email||fields.email},e,uid);
+ if(revoked){
+  const row=liveRow(await getDocFromServer(revoked),revoked);assertSession();
+  if(row.enabled!==false||row.primaryId!==id)throw Error(conflict);
+ }
 }
 $('form').onsubmit=async ev=>{
  ev.preventDefault();
@@ -429,6 +501,7 @@ $('form').onsubmit=async ev=>{
   const name=$('name').value.trim(),email=$('email').value.trim().toLowerCase(),role=$('role').value;
   const doctorId=role==='shared'?'':$('doctor').value,enabled=$('enabled').value==='true';
   if(!name||!email||email.includes('/'))throw Error('請填寫有效的姓名及 Email');
+  if(email===reservedAddress)throw Error('請使用公用帳號列的專用操作');
   if(enabled&&!doctorId&&role!=='shared')throw Error('啟用前必須指定醫師代號');
   if(doctorId&&records.some(r=>r.id!==prior?.id&&r.doctorId===doctorId))throw Error('此醫師代號已使用');
   if(!prior&&records.some(r=>(r.email||'').toLowerCase()===email))throw Error('Email 已存在');
