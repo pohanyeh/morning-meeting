@@ -10,7 +10,7 @@ function day(d){
  if(!Number.isFinite(+instant)||instant.toISOString().slice(0,10)!==d)bad();
  return d;
 }
-export const pinned='08470c1e237d8b18f28cac468297fc0e51bce04eb141291bb96fefaaa5a209b9';
+export const pinned='96ac82171356a91d9a6ae54be4290c660cbc1dd6e12bc2163a0cf1ec11b33784';
 export const optional=Object.freeze(['expectedAttendees','locked','period','scheduleVisible','scheduleCancelled']);
 export function kind(obj,key){
  if(!own(obj,key))return 'absent';
